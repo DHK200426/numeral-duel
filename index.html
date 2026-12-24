@@ -427,11 +427,77 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 .sum-score b { font-family: var(--font-serif); font-size: 52px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 .sum-score span { font-family: var(--font-mono); font-size: 19px; color: var(--quiet); }
 .sum-msg { margin: 0; font-size: 15px; font-weight: 600; }
-.sum-tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 340px; }
-.tile { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.sum-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 340px; }
+.tile {
+  aspect-ratio: 1;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;
+}
 .tile.ok { background: var(--good); color: var(--on-good); }
 .tile.no { background: var(--bad); color: var(--on-bad); }
-.tile svg { width: 62%; height: 62%; display: block; }
+.tile svg { width: 58%; height: 58%; display: block; pointer-events: none; }
+.tile:active { transform: scale(.94); }
+.tile[aria-expanded="true"] { border-color: var(--card); box-shadow: 0 0 0 2px var(--text); transform: scale(1.04); }
+.tiles-hint { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); text-align: center; }
+.review-slot { min-width: 0; }
+.review-slot:empty { display: none; }
+.review {
+  background: var(--fill);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  animation: rise .16s ease-out;
+}
+.rev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.rev-q { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.rev-badge { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.rev-badge.ok { background: var(--good); color: var(--on-good); }
+.rev-badge.bad { background: var(--bad); color: var(--on-bad); }
+.rev-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.rev-side {
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: 12px;
+  padding: 8px 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.rev-side.correct { background: var(--good-bg); border-color: var(--good-edge); }
+.rev-side.wrongpick { background: var(--bad-bg); border-color: var(--bad-edge); }
+.rev-side-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.rev-letter { font-family: Hahmlet, 'Pretendard Variable', Pretendard, serif; font-weight: 800; font-size: 15px; line-height: 1; }
+.rev-sys { font-size: 12px; font-weight: 600; color: var(--quiet); min-width: 0; overflow-wrap: anywhere; }
+.rev-tag { flex: none; padding: 3px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1.15; }
+.rev-tag.ans { background: var(--good); color: var(--on-good); }
+.rev-tag.pick { background: var(--key); color: var(--on-key); }
+.rev-num { min-height: 64px; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.rev-num .num-text { font-size: clamp(15px, 4.4vw, 22px); line-height: 1.2; }
+.rev-num .num-text.num-long { font-size: clamp(13px, 3.6vw, 18px); }
+.rev-num .num-text.num-xlong { font-size: clamp(11px, 3.1vw, 15px); }
+.rev-num .num-script { font-size: clamp(20px, 6vw, 30px); }
+.rev-num .num-svg-wrap { height: 88px; width: 100%; }
+.rev-val { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-align: right; }
+.rev-side.correct .rev-val { color: var(--good); }
+.rev-side.wrongpick .rev-val { color: var(--bad); }
+.rev-breakdown { display: flex; flex-direction: column; gap: 4px; background: var(--card); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.rev-breakdown-title { margin: 0 0 1px; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.rev-frow { margin: 0; display: flex; gap: 6px; align-items: baseline; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.rev-frow b { font-family: Hahmlet, 'Pretendard Variable', Pretendard, serif; font-size: 13px; }
+.rev-legacy { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
 .share-box { background: var(--fill); border-radius: var(--radius-sm); padding: 11px 12px; }
 .share-label { margin: 0 0 4px; font-size: 12px; color: var(--quiet); font-weight: 600; }
 .share-text { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
@@ -1240,6 +1306,15 @@ const I18N = {
       '오늘은 숫자들이 낯설었나요? 내일 다시 도전!'
     ],
     tilesAria: (s, w) => '정답 ' + s + '개, 오답 ' + w + '개',
+    tilesHint: '박스를 눌러 문제를 다시 보세요',
+    tileAria: (n, ok) => n + '번 문제, ' + (ok ? '정답' : '오답') + ', 눌러서 다시 보기',
+    revQ: n => 'Q' + n + ' / 10',
+    revCorrect: '정답',
+    revWrong: '오답',
+    revAnswer: '정답',
+    revPick: '내 선택',
+    revBreakdown: '풀이',
+    revLegacy: '이전 기록에는 상세 문제 정보가 없어요',
     shareTitle: '어느 숫자가 더 클까?',
     stats: (ans, cor, pct) => '지금까지 ' + ans + '문제 중 ' + cor + '개 정답 (' + pct + '%)',
     shareLabel: '공유 문구',
@@ -1318,6 +1393,15 @@ const I18N = {
       'Unfamiliar numerals today? Try again tomorrow!'
     ],
     tilesAria: (s, w) => s + ' correct, ' + w + ' wrong',
+    tilesHint: 'Tap a box to review that question',
+    tileAria: (n, ok) => 'Question ' + n + ', ' + (ok ? 'correct' : 'wrong') + ', tap to review',
+    revQ: n => 'Q' + n + ' / 10',
+    revCorrect: 'Correct',
+    revWrong: 'Wrong',
+    revAnswer: 'Answer',
+    revPick: 'Your pick',
+    revBreakdown: 'Breakdown',
+    revLegacy: 'This earlier record doesn\'t include the question details.',
     shareTitle: 'Which Number Is Bigger?',
     stats: (ans, cor, pct) => 'So far ' + cor + ' correct out of ' + ans + ' (' + pct + '%)',
     shareLabel: 'Share text',
@@ -1391,7 +1475,8 @@ let mode = 'daily';
 let era = 'mix';
 let today = todayKST();
 
-let D = { qs: [], marks: '', idx: 0, picked: null, revealed: false, summary: false, era: null, date: '' };
+let D = { qs: [], marks: '', idx: 0, picked: null, revealed: false, summary: false, era: null, date: '', hasDetail: false, legacy: false, savedQs: null };
+let reviewIdx = -1;
 let S = { current: lsNum(LS.cur), best: lsNum(LS.best), q: null, era: null, picked: null, revealed: false, over: false, lastRun: 0, newBest: false };
 function newStreakQuestion() {
   S.q = randomPair(Math.random, era, streakState);
@@ -1508,15 +1593,46 @@ function numHTML(sysId, n) {
 
 /* ── state loads ── */
 function dailyKey() { return 'nd_daily_' + today + '_' + era; }
+function dailyDetailKey() { return 'nd_daily_detail_' + today + '_' + era; }
+function parseDailyDetail(raw) {
+  if (!raw) return null;
+  try {
+    const o = JSON.parse(raw);
+    if (!o || o.v !== 1 || !Array.isArray(o.qs) || o.qs.length !== 10) return null;
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const row = o.qs[i];
+      if (!Array.isArray(row) || row.length !== 4) return null;
+      const sa = String(row[0]), sb = String(row[2]);
+      const na = Number(row[1]), nb = Number(row[3]);
+      if (!SYSTEMS[sa] || !SYSTEMS[sb]) return null;
+      if (!isFinite(na) || !isFinite(nb) || na === nb) return null;
+      if (na < 1 || nb < 1 || na > SYSTEMS[sa].max || nb > SYSTEMS[sb].max) return null;
+      out.push({ a: { sys: sa, n: na }, b: { sys: sb, n: nb } });
+    }
+    return out;
+  } catch (e) { return null; }
+}
 function loadDaily() {
   D.qs = generateDaily(today, era);
   D.era = era;
   D.date = today;
+  reviewIdx = -1;
   let m = lsGet(dailyKey()) || '';
   m = m.replace(/[^AB]/g, '').slice(0, 10);
   D.marks = m;
   D.picked = null;
   D.revealed = false;
+  D.hasDetail = false;
+  D.legacy = false;
+  D.savedQs = null;
+  const savedQs = m.length > 0 ? parseDailyDetail(lsGet(dailyDetailKey())) : null;
+  if (savedQs) {
+    D.savedQs = savedQs;
+    D.hasDetail = true;
+  } else if (m.length > 0) {
+    D.legacy = true;
+  }
   if (m.length >= 10) { D.idx = 10; D.summary = true; }
   else { D.idx = m.length; D.summary = false; }
 }
@@ -1658,7 +1774,8 @@ function renderSummary() {
   const T = tr();
   refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
   const marks = D.marks.split('');
-  const results = D.qs.map((q, i) => marks[i] === correctOf(q));
+  const qsR = (D.savedQs && D.savedQs.length === 10) ? D.savedQs : D.qs;
+  const results = qsR.map((q, i) => marks[i] === correctOf(q));
   const score = results.filter(Boolean).length;
   const msg = score === 10 ? T.sumMsg[0]
     : score >= 8 ? T.sumMsg[1]
@@ -1666,7 +1783,13 @@ function renderSummary() {
     : score >= 3 ? T.sumMsg[3]
     : T.sumMsg[4];
   const icons = window.__tileIcons || { check: '', cross: '' };
-  const tiles = results.map(r => '<span class="tile ' + (r ? 'ok' : 'no') + '">' + (r ? icons.check : icons.cross) + '</span>').join('');
+  const tiles = results.map((r, i) =>
+    '<button type="button" class="tile ' + (r ? 'ok' : 'no') + '" data-q="' + i + '"' +
+    ' aria-label="' + T.tileAria(i + 1, r) + '"' +
+    ' aria-expanded="' + (reviewIdx === i ? 'true' : 'false') + '"' +
+    ' aria-pressed="' + (reviewIdx === i ? 'true' : 'false') + '"' +
+    ' aria-controls="reviewSlot">' + (r ? icons.check : icons.cross) + '</button>'
+  ).join('');
   const grid = results.map(r => r ? '🟩' : '🟥').join('');
   const share = '🔢 ' + T.shareTitle + ' · ' + dateMD(today) + ' (' + eraLabel(era) + ')\n' + grid + '\n' + score + '/10';
   const ans = lsNum(LS.answered), cor = lsNum(LS.correct);
@@ -1675,7 +1798,9 @@ function renderSummary() {
     '<p class="sum-date">' + dateLabel(today) + ' · ' + eraLabel(era) + '</p>' +
     '<p class="sum-score"><b>' + score + '</b><span>/ 10</span></p>' +
     '<p class="sum-msg">' + msg + '</p>' +
-    '<div class="sum-tiles" role="img" aria-label="' + T.tilesAria(score, 10 - score) + '">' + tiles + '</div>' +
+    '<div class="sum-tiles" role="group" aria-label="' + T.tilesAria(score, 10 - score) + '">' + tiles + '</div>' +
+    '<p class="tiles-hint" id="tilesHint">' + T.tilesHint + '</p>' +
+    '<div class="review-slot" id="reviewSlot" aria-live="polite">' + (reviewIdx >= 0 ? reviewCardHTML(reviewIdx) : '') + '</div>' +
     '<div class="share-box"><p class="share-label">' + T.shareLabel + '</p><p class="share-text" id="shareText">' + share + '</p>' +
     '<p class="share-tip" id="shareTip" hidden>' + T.shareTip + '</p></div>' +
     '<div class="share-actions"><span class="x-slot" id="xShareSlot"></span>' +
@@ -1683,6 +1808,10 @@ function renderSummary() {
     '<button type="button" class="ghost" id="resetBtn">' + T.resetBtn + '</button>' +
     (statsLine ? '<p class="sum-stats">' + statsLine + '</p>' : '') +
     '</section>';
+
+  stage.querySelectorAll('.tile').forEach(el => {
+    el.addEventListener('click', () => toggleReview(parseInt(el.dataset.q, 10)));
+  });
 
   mountXShare(document.getElementById('xShareSlot'), xIntentUrl(dailyShareTweet(score, grid)), T.shareX);
   wireCopyButton(document.getElementById('copyBtn'), document.getElementById('shareText'), document.getElementById('shareTip'));
@@ -1704,10 +1833,73 @@ function renderSummary() {
     clearTimeout(armTimer);
     armed = false;
     lsDel(dailyKey());
+    lsDel(dailyDetailKey());
     loadDaily();
     renderStage();
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
+}
+
+/* ── result tile review: tap a tile in the daily summary to see that question ── */
+function reviewCardHTML(i) {
+  const T = tr();
+  const q = (D.savedQs && D.savedQs[i]) || D.qs[i];
+  if (!q) return '';
+  const pick = D.marks[i];
+  const correct = correctOf(q);
+  const ok = pick === correct;
+  const head = '<div class="rev-head"><span class="rev-q">' + T.revQ(i + 1) + '</span>' +
+    '<span class="rev-badge ' + (ok ? 'ok' : 'bad') + '">' + (ok ? T.revCorrect : T.revWrong) + '</span></div>';
+  if (D.legacy || !D.hasDetail) {
+    return '<article class="review" id="reviewCard">' + head +
+      '<p class="rev-legacy">' + T.revLegacy + '</p></article>';
+  }
+  const sideHTML = k => {
+    const side = k === 'A' ? q.a : q.b;
+    const isAns = k === correct;
+    const isPick = k === pick;
+    const cls = 'rev-side' + (isAns ? ' correct' : (isPick ? ' wrongpick' : ''));
+    let tags = '';
+    if (isAns) tags += '<span class="rev-tag ans">' + T.revAnswer + '</span>';
+    if (isPick) tags += '<span class="rev-tag pick">' + T.revPick + '</span>';
+    return '<div class="' + cls + '" data-side="' + k + '">' +
+      '<div class="rev-side-head"><b class="rev-letter">' + k + '</b><span class="rev-sys">' + sysName(side.sys) + '</span>' + tags + '</div>' +
+      '<div class="rev-num">' + numHTML(side.sys, side.n) + '</div>' +
+      '<div class="rev-val">= ' + side.n + '</div>' +
+      '</div>';
+  };
+  const frow = k => {
+    const side = k === 'A' ? q.a : q.b;
+    return '<p class="rev-frow"><b>' + k + '</b><span>= ' + SYSTEMS[side.sys].formula(side.n) + '</span></p>';
+  };
+  return '<article class="review" id="reviewCard">' + head +
+    '<div class="rev-sides">' + sideHTML('A') + sideHTML('B') + '</div>' +
+    '<div class="rev-breakdown"><p class="rev-breakdown-title">' + T.revBreakdown + '</p>' + frow('A') + frow('B') + '</div>' +
+    '</article>';
+}
+function toggleReview(i) {
+  if (reviewIdx === i) reviewIdx = -1;
+  else reviewIdx = i;
+  syncReview();
+}
+function syncReview() {
+  const slot = document.getElementById('reviewSlot');
+  if (!slot) return;
+  stage.querySelectorAll('.tile').forEach(el => {
+    const on = parseInt(el.dataset.q, 10) === reviewIdx;
+    el.setAttribute('aria-expanded', on ? 'true' : 'false');
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  slot.innerHTML = reviewIdx >= 0 ? reviewCardHTML(reviewIdx) : '';
+  if (reviewIdx >= 0) {
+    const card = document.getElementById('reviewCard');
+    if (card) requestAnimationFrame(() => {
+      try {
+        const r = card.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 6) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      } catch (e) {}
+    });
+  }
 }
 
 /* ── answering / advancing ── */
@@ -1724,6 +1916,9 @@ function answer(pick) {
     D.picked = pick;
     D.revealed = true;
     lsSet(dailyKey(), D.marks);
+    lsSet(dailyDetailKey(), JSON.stringify({ v: 1, qs: D.qs.map(q => [q.a.sys, q.a.n, q.b.sys, q.b.n]) }));
+    D.hasDetail = true;
+    D.legacy = false;
     refs.revealed = true;
     refs.picked = pick;
     const meta = stage.querySelector('.meta');
