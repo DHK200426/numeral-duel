@@ -132,8 +132,10 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 
 /* ── top ── */
 .top { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; min-width: 0; }
+.top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
 .top h1 {
   margin: 0;
+  min-width: 0;
   font-family: var(--font-serif);
   font-weight: 800;
   font-size: clamp(22px, 5.8vw, 30px);
@@ -141,6 +143,34 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   line-height: 1.15;
   text-wrap: balance;
 }
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--fill);
+}
+.lang-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
+}
+.lang-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.lang-btn:active { transform: scale(.96); }
+.lang-btn:focus-visible { outline-color: var(--text); outline-offset: -4px; }
 .controls { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .seg {
   display: grid;
@@ -403,31 +433,43 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 .share-tip { margin: 6px 0 0; font-size: 12.5px; color: var(--bad); }
 .sum-stats { margin: 0; font-size: 12.5px; color: var(--quiet); }
 
-/* ── hints drawer ── */
-.hints {
-  background: var(--card);
-  border: 1.5px solid var(--edge);
-  border-radius: var(--radius);
-  overflow: hidden;
-  min-width: 0;
-}
+/* ── guide drawer: a quiet text link below the cards, collapsed by default ── */
+.hints { min-width: 0; }
 .hints summary {
   list-style: none;
-  min-height: 52px;
+  min-height: 44px;
+  width: fit-content;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 14px;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px;
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
 }
 .hints summary::-webkit-details-marker { display: none; }
-.hints summary:focus-visible { outline-offset: -3px; }
-.hints-title { font-size: 15px; font-weight: 700; white-space: nowrap; }
-.hints-sub { font-size: 12.5px; color: var(--quiet); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chev { width: 20px; height: 20px; flex: none; color: var(--quiet); transition: transform .18s ease-out; }
+.hints summary:focus-visible { outline-offset: 2px; }
+.hints-title { white-space: nowrap; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+.chev { width: 16px; height: 16px; flex: none; color: var(--quiet); transition: transform .18s ease-out; }
 .hints[open] .chev { transform: rotate(180deg); }
-.hint-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 14px; }
+@media (hover: hover) {
+  .hints summary:hover { color: var(--text); }
+}
+.hint-body {
+  margin-top: 4px;
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hint-lead { margin: 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
 .h-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .h-title { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
 .h-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -508,13 +550,19 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 <body>
 <div class="app">
   <header class="top">
-    <h1>어느 숫자가 더 클까?</h1>
+    <div class="top-row">
+      <h1 id="appTitle">어느 숫자가 더 클까?</h1>
+      <div class="lang-switch" id="langGroup" role="group" aria-label="언어">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
     <div class="controls">
-      <div class="seg" role="group" aria-label="게임 모드">
+      <div class="seg" id="modeGroup" role="group" aria-label="게임 모드">
         <button type="button" class="seg-btn" data-mode="daily" aria-pressed="true">오늘의 10문제</button>
         <button type="button" class="seg-btn" data-mode="streak" aria-pressed="false">무한 스트릭</button>
       </div>
-      <div class="seg era" role="group" aria-label="숫자 체계">
+      <div class="seg era" id="eraGroup" role="group" aria-label="숫자 체계">
         <button type="button" class="seg-btn" data-era="mix" aria-pressed="true">전체 믹스</button>
         <button type="button" class="seg-btn" data-era="modern" aria-pressed="false">현대어</button>
         <button type="button" class="seg-btn" data-era="ancient" aria-pressed="false">고대·문자</button>
@@ -526,18 +574,17 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 
   <details class="hints" id="hints">
     <summary>
-      <span class="hints-title">문자 힌트</span>
-      <span class="hints-sub">쐐기·상형문자 읽는 법</span>
+      <span class="hints-title" id="hintsTitle">힌트 보기</span>
       <svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary>
     <div class="hint-body" id="hintBody"></div>
   </details>
 
   <footer class="foot">
-    <span>숫자로 노는 하루 한 판</span>
+    <span id="footTag">숫자로 노는 하루 한 판</span>
     <span aria-hidden="true">·</span>
     <span class="foot-name">NUMERAL DUEL</span>
-    <a id="kofiLink" class="foot-kofi" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ Ko-fi로 후원하기</a>
+    <a id="kofiLink" class="foot-kofi" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ 웹호스팅비 지원하기</a>
   </footer>
 </div>
 
@@ -715,7 +762,7 @@ function baFormula(n) {
   }
   return p.join(' + ');
 }
-function baSVG(n) {
+function baSVG(n, showLabels) {
   const q = Math.floor(n / 60), r = n % 60;
   const tw = (x, y) => '<path class="clay tw" d="M' + (x + 11) + ' ' + (y - 11) + 'L' + (x + 11) + ' ' + (y - 4) + 'L' + (x + 1) + ' ' + y + 'L' + (x + 11) + ' ' + (y + 4) + 'L' + (x + 11) + ' ' + (y + 11) + 'L' + (x - 12) + ' ' + y + 'Z"/>';
   const uw = (x, y) => '<path class="clay uw" d="M' + (x - 6) + ' ' + (y - 11) + 'L' + (x + 6) + ' ' + (y - 11) + 'L' + (x + 2) + ' ' + (y + 12) + 'L' + (x - 2) + ' ' + (y + 12) + 'Z"/>';
@@ -729,10 +776,23 @@ function baSVG(n) {
     }
     return s;
   };
-  return '<svg class="num-svg" viewBox="0 0 148 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
-    + col(q, 0) + col(r, 78)
-    + '<text class="svglbl" x="35" y="141" text-anchor="middle">×60</text>'
-    + '<text class="svglbl" x="113" y="141" text-anchor="middle">×1</text>'
+  // Two base-60 places with a clear gap between them. Place-value labels are opt-in
+  // (hint drawer only): during a question the wedges alone are shown so nothing spoils the answer.
+  const singleLeft = val => {
+    const t = Math.floor(val / 10), u = val % 10;
+    const min = t ? 1 : 26;
+    const max = u ? 32 + (Math.min(u, 3) - 1) * 14 + 6 : 24;
+    return (160 - (max - min)) / 2 - min;
+  };
+  const body = (q && r) ? col(q, 0) + col(r, 92) : col(q || r, singleLeft(q || r));
+  if (!showLabels) {
+    return '<svg class="num-svg" viewBox="0 0 160 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+      + body + '</svg>';
+  }
+  return '<svg class="num-svg" viewBox="0 0 160 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+    + body
+    + '<text class="svglbl" x="34" y="141" text-anchor="middle">×60</text>'
+    + '<text class="svglbl" x="125" y="141" text-anchor="middle">×1</text>'
     + '</svg>';
 }
 
@@ -918,7 +978,147 @@ function correctOf(q) { return q.a.n > q.b.n ? 'A' : 'B'; }
 // ============================ UI ============================
 // ☕ Ko-fi 후원 링크: 주소를 넣으면 푸터에 버튼이 나타납니다 (예: "https://ko-fi.com/yourhandle"). 비워 두면 버튼이 숨겨집니다.
 const KOFI_URL = "https://ko-fi.com/dhkim200426";
-const ERA_LABEL = { mix: '전체 믹스', modern: '현대어', ancient: '고대·문자' };
+/* ── KO / EN copy ── */
+const I18N = {
+  ko: {
+    docTitle: '어느 숫자가 더 클까? | Numeral Duel',
+    appTitle: '어느 숫자가 더 클까?',
+    modes: { daily: '오늘의 10문제', streak: '무한 스트릭' },
+    eras: { mix: '전체 믹스', modern: '현대어', ancient: '고대·문자' },
+    ariaModes: '게임 모드',
+    ariaEras: '숫자 체계',
+    ariaLang: '언어',
+    hintsTitle: '힌트 보기',
+    guideHeading: '문자 힌트',
+    hintGroups: { modern: '현대어', ancient: '고대·문자' },
+    sys: {
+      fr: { name: '프랑스어', short: '프랑스어' },
+      de: { name: '독일어', short: '독일어' },
+      da: { name: '덴마크어', short: '덴마크어' },
+      ro: { name: '로마 숫자', short: '로마 숫자' },
+      han: { name: '한자 대수', short: '한자 대수' },
+      ba: { name: '바빌로니아 60진법', short: '바빌로니아' },
+      eg: { name: '이집트 상형문자', short: '이집트 상형' }
+    },
+    hintRule: {
+      fr: '70·71·79는 <b>soixante</b>(60)에 10~19를 붙여요(soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b>(4×20), 81부터는 s 없이 quatre-vingt-…, 90부터는 <b>quatre-vingt-dix</b>(4×20+10).',
+      de: '21부터 99까지는 단위를 먼저, 십의 자리를 뒤에 붙여요: 21 = <b>einundzwanzig</b>(1 und 20). 30 = dreißig, 60·70 = sechzig·siebzig, 100 = (ein)hundert.',
+      da: '50 = halvtreds(2.5×20), 60 = tres(3×20), 70 = halvfjerds(3.5×20), 80 = firs(4×20), 90 = halvfems(4.5×20). 단위가 앞: 72 = <b>tooghalvfjerds</b>(2 + 3.5×20).',
+      ro: 'I=1, V=5, X=10, L=50, C=100, D=500, M=1000. 작은 기호가 큰 기호 앞에 오면 빼요: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.',
+      han: '壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. 빈 자리는 零(壹佰零壹 = 101). 십의 자리가 1이면 壹拾: 11 = 壹拾壹.',
+      ba: '60진법! 왼쪽 자리는 <b>×60</b>, 오른쪽 자리는 <b>×1</b>. 각 자리 안에서 &lt; 모양 쐐기는 10, ▼ 쐐기는 1. 자리가 비면 0(예: 1×60 = 60).',
+      eg: '기호를 그냥 더해요: ㅣ = 1, ∩(발뒤꿈치뼈) = 10, 나선(밧줄) = 100. 예: 345 = 3×100 + 4×10 + 5.'
+    },
+    qcount: n => '문제 <b>' + n + '</b> / 10',
+    qok: n => '정답 ' + n,
+    streakNow: n => '연속 <b>' + n + '</b>',
+    streakBest: n => '최고 <b>' + n + '</b>',
+    next: '다음 문제',
+    seeResults: '결과 보기',
+    retry: '다시 도전',
+    verdictOk: k => '정답! ' + k + '가 더 커요',
+    verdictBad: k => '아쉬어요 · ' + k + '가 더 커요',
+    overNewBest: b => '새 최고 기록! <b>' + b + '</b>문제 연속',
+    overStopped: r => '스트릭이 <b>' + r + '</b>에서 멈췄어요',
+    overBroken: '아쉬워요, 연속 기록이 끊겼어요',
+    overSubNewBest: r => '이번 판 ' + r + '문제 연속',
+    overSubBest: (b, r) => '최고 기록 <b>' + b + '</b> · 이번 판 ' + r + '문제 연속',
+    overSubTry: '다음엔 첫 문제부터 맞혀 봐요',
+    sumMsg: [
+      '전부 맞혔어요. 완벽해요!',
+      '거의 다 맞혔어요!',
+      '잘했어요. 절반 넘게 맞혔어요.',
+      '괜찮아요. 내일은 더 맞힐 수 있어요.',
+      '오늘은 숫자들이 낯설었나요? 내일 다시 도전!'
+    ],
+    tilesAria: (s, w) => '정답 ' + s + '개, 오답 ' + w + '개',
+    shareTitle: '어느 숫자가 더 클까?',
+    stats: (ans, cor, pct) => '지금까지 ' + ans + '문제 중 ' + cor + '개 정답 (' + pct + '%)',
+    shareLabel: '공유 문구',
+    shareTip: '복사가 막혀 있어요. 위 문구를 길게 눌러 직접 복사해 주세요.',
+    copyBtn: '결과 복사',
+    copied: '복사됐어요',
+    resetBtn: '같은 문제 다시 풀기',
+    resetArmed: '정말 지우고 다시 풀까요?',
+    footTag: '숫자로 노는 하루 한 판',
+    kofi: '☕ 웹호스팅비 지원하기'
+  },
+  en: {
+    docTitle: 'Which Number Is Bigger? | Numeral Duel',
+    appTitle: 'Which Number Is Bigger?',
+    modes: { daily: 'Daily 10', streak: 'Endless Streak' },
+    eras: { mix: 'All Mix', modern: 'Modern', ancient: 'Ancient' },
+    ariaModes: 'Game mode',
+    ariaEras: 'Numeral systems',
+    ariaLang: 'Language',
+    hintsTitle: 'Show guide',
+    guideHeading: 'Guide',
+    hintGroups: { modern: 'Modern', ancient: 'Ancient & Scripts' },
+    sys: {
+      fr: { name: 'French', short: 'French' },
+      de: { name: 'German', short: 'German' },
+      da: { name: 'Danish', short: 'Danish' },
+      ro: { name: 'Roman Numerals', short: 'Roman' },
+      han: { name: 'Hanja Financial', short: 'Hanja Financial' },
+      ba: { name: 'Babylonian Base-60', short: 'Babylonian' },
+      eg: { name: 'Egyptian Hieroglyphs', short: 'Egyptian' }
+    },
+    hintRule: {
+      fr: '70–79 are built on <b>soixante</b> (60) plus 10–19 (soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b> (4×20); from 81 the s is dropped (quatre-vingt-…), and 90–99 is <b>quatre-vingt-dix</b> (4×20 + 10).',
+      de: 'From 21 to 99 the unit comes first and the ten follows: 21 = <b>einundzwanzig</b> (1 und 20). 30 = dreißig, 60/70 = sechzig/siebzig, 100 = (ein)hundert.',
+      da: '50 = halvtreds (2.5×20), 60 = tres (3×20), 70 = halvfjerds (3.5×20), 80 = firs (4×20), 90 = halvfems (4.5×20). Unit first: 72 = <b>tooghalvfjerds</b> (2 + 3.5×20).',
+      ro: 'I=1, V=5, X=10, L=50, C=100, D=500, M=1000. A smaller symbol before a larger one is subtracted: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.',
+      han: '壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. An empty place is 零 (壹佰零壹 = 101). A tens digit of 1 is written 壹拾: 11 = 壹拾壹.',
+      ba: 'Base 60! The left place is <b>×60</b>, the right place is <b>×1</b>. Within each place, a &lt; wedge is 10 and a ▼ wedge is 1. An empty place is zero (e.g. 1×60 = 60).',
+      eg: 'Just add the symbols: ㅣ = 1, ∩ (heel bone) = 10, spiral (coil of rope) = 100. Example: 345 = 3×100 + 4×10 + 5.'
+    },
+    qcount: n => 'Question <b>' + n + '</b> / 10',
+    qok: n => 'Correct ' + n,
+    streakNow: n => 'Streak <b>' + n + '</b>',
+    streakBest: n => 'Best <b>' + n + '</b>',
+    next: 'Next',
+    seeResults: 'See results',
+    retry: 'Try again',
+    verdictOk: k => 'Correct! ' + k + ' is larger',
+    verdictBad: k => 'Not quite · ' + k + ' is larger',
+    overNewBest: b => 'New best! <b>' + b + '</b> in a row',
+    overStopped: r => 'Streak ended at <b>' + r + '</b>',
+    overBroken: 'Not quite — streak broken',
+    overSubNewBest: r => r + ' in a row this run',
+    overSubBest: (b, r) => 'Best <b>' + b + '</b> · ' + r + ' in a row this run',
+    overSubTry: 'Next time, start from the first question',
+    sumMsg: [
+      'All ten correct. Perfect!',
+      'Almost perfect!',
+      'Nice work — more than half right.',
+      'Not bad. You can get more right tomorrow.',
+      'Unfamiliar numerals today? Try again tomorrow!'
+    ],
+    tilesAria: (s, w) => s + ' correct, ' + w + ' wrong',
+    shareTitle: 'Which Number Is Bigger?',
+    stats: (ans, cor, pct) => 'So far ' + cor + ' correct out of ' + ans + ' (' + pct + '%)',
+    shareLabel: 'Share text',
+    shareTip: 'Copying is blocked. Long-press the text above to copy it by hand.',
+    copyBtn: 'Copy result',
+    copied: 'Copied!',
+    resetBtn: 'Play these 10 again',
+    resetArmed: 'Erase progress and restart?',
+    footTag: 'One daily round of number play',
+    kofi: '☕ Help cover hosting'
+  }
+};
+function detectLang() {
+  const saved = lsGet('nd_lang');
+  if (saved === 'ko' || saved === 'en') return saved;
+  let nav = '';
+  try { nav = String((typeof navigator !== 'undefined' && navigator.language) || '').toLowerCase(); } catch (e) {}
+  return nav.indexOf('ko') === 0 ? 'ko' : 'en';
+}
+let lang = detectLang();
+function tr() { return I18N[lang]; }
+function sysName(id) { const s = tr().sys[id]; return s ? s.name : SYSTEMS[id].name; }
+function sysShort(id) { const s = tr().sys[id]; return s ? s.short : (SYSTEMS[id].short || SYSTEMS[id].name); }
+function eraLabel(e) { return tr().eras[e] || e; }
 const LS = { best: 'nd_best_streak', cur: 'nd_streak_current', answered: 'nd_stats_answered', correct: 'nd_stats_correct' };
 
 const stage = document.getElementById('stage');
@@ -942,15 +1142,17 @@ function todayKST() {
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   }
 }
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function dateLabel(dateStr) {
   try {
     const d = new Date(dateStr + 'T00:00:00+09:00');
-    return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(d);
+    return new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : 'en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(d);
   } catch (e) { return dateStr; }
 }
 function dateMD(dateStr) {
   const p = dateStr.split('-');
-  return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  const m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  return lang === 'ko' ? m + '월 ' + d + '일' : EN_MONTHS[m - 1] + ' ' + d;
 }
 
 const reduceMotion = (() => {
@@ -972,34 +1174,30 @@ let streakState = { keys: new Set(), vals: new Set() };
 let refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
 let copyTimer = null;
 
-/* ── hint drawer ── */
+/* ── guide drawer ── */
 function buildHints() {
+  const T = tr();
   const checkSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const crossSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   window.__tileIcons = { check: checkSVG, cross: crossSVG };
-  const exText = (word, val, lang) => '<div class="h-ex"><span class="h-ex-num" lang="' + lang + '">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  const exText = (word, val, lc) => '<div class="h-ex"><span class="h-ex-num" lang="' + lc + '">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
   const exOrig = (word, val) => '<div class="h-ex"><span class="h-ex-orig">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
   const exSvg = (svg, val) => '<div class="h-ex"><span class="num-svg-wrap">' + svg + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  const item = (id, ex) => '<div class="h-item"><p class="h-name">' + T.sys[id].name + '</p>' + ex + '<p class="h-rule">' + T.hintRule[id] + '</p></div>';
   hintBody.innerHTML =
+    '<p class="hint-lead">' + T.guideHeading + '</p>' +
     '<div class="h-group">' +
-      '<h2 class="h-title">현대어</h2>' +
-      '<div class="h-item"><p class="h-name">프랑스어</p>' + exText(fr(93), '93', 'fr') +
-        '<p class="h-rule">70·71·79는 <b>soixante</b>(60)에 10~19를 붙여요(soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b>(4×20), 81부터는 s 없이 quatre-vingt-…, 90부터는 <b>quatre-vingt-dix</b>(4×20+10).</p></div>' +
-      '<div class="h-item"><p class="h-name">독일어</p>' + exText(de(89), '89', 'de') +
-        '<p class="h-rule">21부터 99까지는 단위를 먼저, 십의 자리를 뒤에 붙여요: 21 = <b>einundzwanzig</b>(1 und 20). 30 = dreißig, 60·70 = sechzig·siebzig, 100 = (ein)hundert.</p></div>' +
-      '<div class="h-item"><p class="h-name">덴마크어</p>' + exText(da(97), '97', 'da') +
-        '<p class="h-rule">50 = halvtreds(2.5×20), 60 = tres(3×20), 70 = halvfjerds(3.5×20), 80 = firs(4×20), 90 = halvfems(4.5×20). 단위가 앞: 72 = <b>tooghalvfjerds</b>(2 + 3.5×20).</p></div>' +
+      '<h2 class="h-title">' + T.hintGroups.modern + '</h2>' +
+      item('fr', exText(fr(93), '93', 'fr')) +
+      item('de', exText(de(89), '89', 'de')) +
+      item('da', exText(da(97), '97', 'da')) +
     '</div>' +
     '<div class="h-group">' +
-      '<h2 class="h-title">고대·문자</h2>' +
-      '<div class="h-item"><p class="h-name">로마 숫자</p>' + exOrig(ro(49), '49') +
-        '<p class="h-rule">I=1, V=5, X=10, L=50, C=100, D=500, M=1000. 작은 기호가 큰 기호 앞에 오면 빼요: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.</p></div>' +
-      '<div class="h-item"><p class="h-name">한자 대수</p>' + exOrig(han(345), '345') +
-        '<p class="h-rule">壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. 빈 자리는 零(壹佰零壹 = 101). 십의 자리가 1이면 壹拾: 11 = 壹拾壹.</p></div>' +
-      '<div class="h-item"><p class="h-name">바빌로니아 60진법</p>' + exSvg(baSVG(71), '1×60 + 10 + 1 = 71') +
-        '<p class="h-rule">60진법! 왼쪽 자리는 <b>×60</b>, 오른쪽 자리는 <b>×1</b>. 각 자리 안에서 &lt; 모양 쐐기는 10, ▼ 쐐기는 1. 자리가 비면 0(예: 1×60 = 60).</p></div>' +
-      '<div class="h-item"><p class="h-name">이집트 상형문자</p>' + exSvg(egSVG(345), '3×100 + 4×10 + 5 = 345') +
-        '<p class="h-rule">기호를 그냥 더해요: ㅣ = 1, ∩(발뒤꿈치뼈) = 10, 나선(밧줄) = 100. 예: 345 = 3×100 + 4×10 + 5.</p></div>' +
+      '<h2 class="h-title">' + T.hintGroups.ancient + '</h2>' +
+      item('ro', exOrig(ro(49), '49')) +
+      item('han', exOrig(han(345), '345')) +
+      item('ba', exSvg(baSVG(71, true), '1×60 + 10 + 1 = 71')) +
+      item('eg', exSvg(egSVG(345), '3×100 + 4×10 + 5 = 345')) +
     '</div>';
 }
 
@@ -1045,12 +1243,14 @@ function buildMetaDaily() {
     else if (i === D.idx) cls += ' now';
     dots += '<i class="' + cls + '"></i>';
   }
-  return '<div class="qcount">문제 <b>' + Math.min(D.idx + 1, 10) + '</b> / 10</div>' +
-    '<div class="meta-right"><span class="qok">정답 ' + ok + '</span><span class="dots" aria-hidden="true">' + dots + '</span></div>';
+  const T = tr();
+  return '<div class="qcount">' + T.qcount(Math.min(D.idx + 1, 10)) + '</div>' +
+    '<div class="meta-right"><span class="qok">' + T.qok(ok) + '</span><span class="dots" aria-hidden="true">' + dots + '</span></div>';
 }
 function buildMetaStreak() {
-  return '<div class="streak-now">연속 <b>' + S.current + '</b></div>' +
-    '<div class="streak-best">최고 <b>' + S.best + '</b></div>';
+  const T = tr();
+  return '<div class="streak-now">' + T.streakNow(S.current) + '</div>' +
+    '<div class="streak-best">' + T.streakBest(S.best) + '</div>';
 }
 
 function renderStage() {
@@ -1070,7 +1270,7 @@ function renderPlay(metaHTML, q, revealed, picked, kind) {
     const Sy = SYSTEMS[side.sys];
     return '<button type="button" class="card" data-pick="' + k + '">' +
       '<span class="card-head"><span class="letter">' + k + '</span>' +
-      '<span class="sys-wrap"><i class="cat ' + Sy.cat + '" aria-hidden="true"></i>' + (Sy.short || Sy.name) + '</span></span>' +
+      '<span class="sys-wrap"><i class="cat ' + Sy.cat + '" aria-hidden="true"></i>' + sysShort(side.sys) + '</span></span>' +
       '<span class="num-area">' + numHTML(side.sys, side.n) + '</span>' +
       '</button>';
   };
@@ -1104,10 +1304,11 @@ function showReveal() {
     else if (k === pick) el.classList.add('bad');
     else el.classList.add('dim');
   });
+  const T = tr();
   const frow = (k, side, isWin) => {
     const Sy = SYSTEMS[side.sys];
     return '<div class="frow' + (isWin ? ' win' : '') + '">' +
-      '<div class="frow-head"><span class="fwho"><b>' + k + '</b> ' + Sy.name + '</span>' +
+      '<div class="frow-head"><span class="fwho"><b>' + k + '</b> ' + sysName(side.sys) + '</span>' +
       '<span class="fval">' + side.n + '</span></div>' +
       '<div class="fexpr">= ' + Sy.formula(side.n) + '</div>' +
       '</div>';
@@ -1115,20 +1316,20 @@ function showReveal() {
   let actionHTML;
   if (refs.kind === 'daily') {
     const last = D.idx === 9;
-    actionHTML = '<button type="button" class="primary" id="primaryBtn">' + (last ? '결과 보기' : '다음 문제') + '<span class="arrow" aria-hidden="true">→</span></button>';
+    actionHTML = '<button type="button" class="primary" id="primaryBtn">' + (last ? T.seeResults : T.next) + '<span class="arrow" aria-hidden="true">→</span></button>';
   } else if (S.over) {
-    const title = S.newBest ? '새 최고 기록! <b>' + S.best + '</b>문제 연속'
-      : S.lastRun > 0 ? '스트릭이 <b>' + S.lastRun + '</b>에서 멈췄어요'
-      : '아쉬워요, 연속 기록이 끊겼어요';
-    const sub = S.newBest ? '이번 판 ' + S.lastRun + '문제 연속'
-      : S.best > 0 ? '최고 기록 <b>' + S.best + '</b> · 이번 판 ' + S.lastRun + '문제 연속'
-      : '다음엔 첫 문제부터 맞혀 봐요';
+    const title = S.newBest ? T.overNewBest(S.best)
+      : S.lastRun > 0 ? T.overStopped(S.lastRun)
+      : T.overBroken;
+    const sub = S.newBest ? T.overSubNewBest(S.lastRun)
+      : S.best > 0 ? T.overSubBest(S.best, S.lastRun)
+      : T.overSubTry;
     actionHTML = '<div class="over"><p class="over-title">' + title + '</p><p class="over-sub">' + sub + '</p></div>' +
-      '<button type="button" class="primary" id="primaryBtn">다시 도전</button>';
+      '<button type="button" class="primary" id="primaryBtn">' + T.retry + '</button>';
   } else {
-    actionHTML = '<button type="button" class="primary" id="primaryBtn">다음 문제<span class="arrow" aria-hidden="true">→</span></button>';
+    actionHTML = '<button type="button" class="primary" id="primaryBtn">' + T.next + '<span class="arrow" aria-hidden="true">→</span></button>';
   }
-  const verdictText = ok ? '정답! ' + correct + '가 더 커요' : '아쉬어요 · ' + correct + '가 더 커요';
+  const verdictText = ok ? T.verdictOk(correct) : T.verdictBad(correct);
   refs.resultEl.innerHTML =
     '<div class="verdict ' + (ok ? 'ok' : 'bad') + '"><span class="vdot" aria-hidden="true"></span><span>' + verdictText + '</span></div>' +
     '<div class="formulas">' + frow('A', q.a, correct === 'A') + frow('B', q.b, correct === 'B') + '</div>' +
@@ -1147,30 +1348,31 @@ function showReveal() {
 }
 
 function renderSummary() {
+  const T = tr();
   refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
   const marks = D.marks.split('');
   const results = D.qs.map((q, i) => marks[i] === correctOf(q));
   const score = results.filter(Boolean).length;
-  const msg = score === 10 ? '전부 맞혔어요. 완벽해요!'
-    : score >= 8 ? '거의 다 맞혔어요!'
-    : score >= 6 ? '잘했어요. 절반 넘게 맞혔어요.'
-    : score >= 3 ? '괜찮아요. 내일은 더 맞힐 수 있어요.'
-    : '오늘은 숫자들이 낯설었나요? 내일 다시 도전!';
+  const msg = score === 10 ? T.sumMsg[0]
+    : score >= 8 ? T.sumMsg[1]
+    : score >= 6 ? T.sumMsg[2]
+    : score >= 3 ? T.sumMsg[3]
+    : T.sumMsg[4];
   const icons = window.__tileIcons || { check: '', cross: '' };
   const tiles = results.map(r => '<span class="tile ' + (r ? 'ok' : 'no') + '">' + (r ? icons.check : icons.cross) + '</span>').join('');
   const grid = results.map(r => r ? '🟩' : '🟥').join('');
-  const share = '🔢 어느 숫자가 더 클까? · ' + dateMD(today) + ' (' + ERA_LABEL[era] + ')\n' + grid + '\n' + score + '/10';
+  const share = '🔢 ' + T.shareTitle + ' · ' + dateMD(today) + ' (' + eraLabel(era) + ')\n' + grid + '\n' + score + '/10';
   const ans = lsNum(LS.answered), cor = lsNum(LS.correct);
-  const statsLine = ans > 0 ? '지금까지 ' + ans + '문제 중 ' + cor + '개 정답 (' + Math.round(cor / ans * 100) + '%)' : '';
+  const statsLine = ans > 0 ? T.stats(ans, cor, Math.round(cor / ans * 100)) : '';
   stage.innerHTML = '<section class="summary">' +
-    '<p class="sum-date">' + dateLabel(today) + ' · ' + ERA_LABEL[era] + '</p>' +
+    '<p class="sum-date">' + dateLabel(today) + ' · ' + eraLabel(era) + '</p>' +
     '<p class="sum-score"><b>' + score + '</b><span>/ 10</span></p>' +
     '<p class="sum-msg">' + msg + '</p>' +
-    '<div class="sum-tiles" role="img" aria-label="정답 ' + score + '개, 오답 ' + (10 - score) + '개">' + tiles + '</div>' +
-    '<div class="share-box"><p class="share-label">공유 문구</p><p class="share-text" id="shareText">' + share + '</p>' +
-    '<p class="share-tip" id="shareTip" hidden>복사가 막혀 있어요. 위 문구를 길게 눌러 직접 복사해 주세요.</p></div>' +
-    '<button type="button" class="primary" id="copyBtn">결과 복사</button>' +
-    '<button type="button" class="ghost" id="resetBtn">같은 문제 다시 풀기</button>' +
+    '<div class="sum-tiles" role="img" aria-label="' + T.tilesAria(score, 10 - score) + '">' + tiles + '</div>' +
+    '<div class="share-box"><p class="share-label">' + T.shareLabel + '</p><p class="share-text" id="shareText">' + share + '</p>' +
+    '<p class="share-tip" id="shareTip" hidden>' + T.shareTip + '</p></div>' +
+    '<button type="button" class="primary" id="copyBtn">' + T.copyBtn + '</button>' +
+    '<button type="button" class="ghost" id="resetBtn">' + T.resetBtn + '</button>' +
     (statsLine ? '<p class="sum-stats">' + statsLine + '</p>' : '') +
     '</section>';
 
@@ -1187,9 +1389,9 @@ function renderSummary() {
   };
   const copyBtn = document.getElementById('copyBtn');
   const copied = () => {
-    copyBtn.textContent = '복사됐어요';
+    copyBtn.textContent = T.copied;
     clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => { copyBtn.textContent = '결과 복사'; }, 1800);
+    copyTimer = setTimeout(() => { copyBtn.textContent = T.copyBtn; }, 1800);
   };
   const copyFallback = () => {
     let ok = false;
@@ -1219,11 +1421,11 @@ function renderSummary() {
     if (!armed) {
       armed = true;
       resetBtn.classList.add('confirm');
-      resetBtn.textContent = '정말 지우고 다시 풀까요?';
+      resetBtn.textContent = T.resetArmed;
       armTimer = setTimeout(() => {
         armed = false;
         resetBtn.classList.remove('confirm');
-        resetBtn.textContent = '같은 문제 다시 풀기';
+        resetBtn.textContent = T.resetBtn;
       }, 3500);
       return;
     }
@@ -1369,6 +1571,46 @@ document.addEventListener('visibilitychange', () => {
   if (mode === 'daily') { loadDaily(); renderStage(); }
 });
 
+/* ── language switch (KO / EN) ── */
+function applyStatic() {
+  const T = tr();
+  try {
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.lang = lang;
+  } catch (e) {}
+  try { document.title = T.docTitle; } catch (e) {}
+  const titleEl = document.getElementById('appTitle');
+  if (titleEl) titleEl.textContent = T.appTitle;
+  document.querySelectorAll('.seg-btn[data-mode]').forEach(b => { b.textContent = T.modes[b.dataset.mode]; });
+  document.querySelectorAll('.seg-btn[data-era]').forEach(b => { b.textContent = T.eras[b.dataset.era]; });
+  const modeGroup = document.getElementById('modeGroup');
+  if (modeGroup) modeGroup.setAttribute('aria-label', T.ariaModes);
+  const eraGroup = document.getElementById('eraGroup');
+  if (eraGroup) eraGroup.setAttribute('aria-label', T.ariaEras);
+  const langGroup = document.getElementById('langGroup');
+  if (langGroup) langGroup.setAttribute('aria-label', T.ariaLang);
+  document.querySelectorAll('.lang-btn[data-lang]').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+  });
+  const hintsTitle = document.getElementById('hintsTitle');
+  if (hintsTitle) hintsTitle.textContent = T.hintsTitle;
+  const footTag = document.getElementById('footTag');
+  if (footTag) footTag.textContent = T.footTag;
+  const kofiLink = document.getElementById('kofiLink');
+  if (kofiLink) kofiLink.textContent = T.kofi;
+}
+document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const next = btn.dataset.lang;
+    if (next === lang || (next !== 'ko' && next !== 'en')) return;
+    lang = next;
+    lsSet('nd_lang', lang);
+    applyStatic();
+    buildHints();
+    renderStage();
+  });
+});
+
 /* ── footer: Ko-fi 링크 (KOFI_URL이 비어 있는 동안 숨김) ── */
 (function initKofiLink() {
   const a = document.getElementById('kofiLink');
@@ -1385,6 +1627,7 @@ document.addEventListener('visibilitychange', () => {
 /* ── init ── */
 buildHints();
 loadDaily();
+applyStatic();
 renderStage();
 </script>
 </body>
