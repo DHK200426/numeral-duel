@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>어느 숫자가 더 클까? | Numeral Duel</title>
-<meta name="description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임. 가입도 광고도 없이 무료로 즐겨요.">
+<meta name="description" content="프랑스어·독일어·덴마크어·조지아어·웨일스어 전통 숫자·동부 아랍 숫자·태국 숫자·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자·마야 20진법. 12가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임. 가입도 광고도 없이 무료로 즐겨요.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dhk200426.github.io/numeral-duel/">
 <meta name="theme-color" content="#F3EDE3" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Numeral Duel">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="어느 숫자가 더 클까? | Numeral Duel">
-<meta property="og:description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
+<meta property="og:description" content="프랑스어·독일어·덴마크어·조지아어·웨일스어 전통 숫자·동부 아랍 숫자·태국 숫자·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자·마야 20진법. 12가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
 <meta property="og:url" content="https://dhk200426.github.io/numeral-duel/">
 <meta property="og:image" content="https://dhk200426.github.io/numeral-duel/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="어느 숫자가 더 클까? | Numeral Duel">
-<meta name="twitter:description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
+<meta name="twitter:description" content="프랑스어·독일어·덴마크어·조지아어·웨일스어 전통 숫자·동부 아랍 숫자·태국 숫자·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자·마야 20진법. 12가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
 <meta name="twitter:image" content="https://dhk200426.github.io/numeral-duel/og-image.png">
 <meta name="twitter:image:alt" content="로마 숫자 XCIX와 프랑스어 quatre-vingt-treize를 비교하는 숫자 대결 카드">
 <!-- Favicon (inline SVG, no extra request) -->
@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"어느 숫자가 더 클까? | Numeral Duel","url":"https://dhk200426.github.io/numeral-duel/","description":"프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.","inLanguage":"ko","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"어느 숫자가 더 클까? | Numeral Duel","url":"https://dhk200426.github.io/numeral-duel/","description":"프랑스어·독일어·덴마크어·조지아어·웨일스어 전통 숫자·동부 아랍 숫자·태국 숫자·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자·마야 20진법. 12가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.","inLanguage":"ko","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
 <style>
 /* Look — museum-meets-arcade.
@@ -309,6 +309,10 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+.num-text.num-long { font-size: clamp(17px, 4.6vw, 34px); }
+.num-text.num-xlong { font-size: clamp(14.5px, 3.8vw, 28px); line-height: 1.32; }
+.num-script[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
+.num-script[lang="ar"], .num-script[lang="th"] { font-family: "Noto Sans Arabic", "Noto Sans Thai", "Segoe UI", Tahoma, "Geeza Pro", "Thonburi", Hahmlet, "Pretendard Variable", Pretendard, sans-serif; }
 .num-svg-wrap {
   width: 100%;
   height: clamp(150px, 40vw, 190px);
@@ -320,6 +324,7 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 .num-svg { display: block; width: 100%; height: 100%; }
 .clay { fill: var(--clay); }
 .ink-line { fill: none; stroke: var(--clay); stroke-width: 2.0; stroke-linecap: round; stroke-linejoin: round; }
+.ink-line.ms { stroke-width: 2.2; }
 .ink-fill { fill: var(--clay); }
 .svglbl { fill: var(--quiet); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
 
@@ -528,6 +533,8 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   .letter { font-size: 19px; }
   .sys-wrap { font-size: 13.5px; }
   .num-text { font-size: clamp(28px, 4.2vw, 46px); }
+  .num-text.num-long { font-size: clamp(22px, 3.4vw, 40px); }
+  .num-text.num-xlong { font-size: clamp(18px, 2.8vw, 34px); }
   .num-script { font-size: clamp(42px, 6vw, 66px); }
   .num-svg-wrap { height: 228px; }
   .seg-btn { font-size: 15px; }
@@ -596,10 +603,15 @@ const SYSTEMS = {
   fr: { name: '프랑스어', short: '프랑스어', cat: 'modern', max: 999, kind: 'text', lang: 'fr', text: fr, formula: frFormula },
   de: { name: '독일어', short: '독일어', cat: 'modern', max: 999, kind: 'text', lang: 'de', text: de, formula: deFormula },
   da: { name: '덴마크어', short: '덴마크어', cat: 'modern', max: 99, kind: 'text', lang: 'da', text: da, formula: daFormula },
+  ka: { name: '조지아어', short: '조지아어', cat: 'modern', max: 99, kind: 'text', lang: 'ka', text: ka, formula: kaFormula },
+  cy: { name: '웨일스어 전통 숫자', short: '웨일스어', cat: 'modern', max: 99, kind: 'text', lang: 'cy', text: cy, formula: cyFormula },
+  ar: { name: '동부 아랍 숫자', short: '동부 아랍', cat: 'modern', max: 999, kind: 'script', lang: 'ar', text: ar, formula: arFormula },
+  th: { name: '태국 숫자', short: '태국 숫자', cat: 'modern', max: 999, kind: 'script', lang: 'th', text: th, formula: thFormula },
   ro: { name: '로마 숫자', short: '로마 숫자', cat: 'ancient', max: 999, kind: 'script', text: ro, formula: roFormula },
   han: { name: '한자 대수', short: '한자 대수', cat: 'ancient', max: 999, kind: 'script', text: han, formula: hanFormula },
   ba: { name: '바빌로니아 60진법', short: '바빌로니아', cat: 'ancient', max: 3599, kind: 'svg', svg: baSVG, formula: baFormula },
-  eg: { name: '이집트 상형문자', short: '이집트 상형', cat: 'ancient', max: 999, kind: 'svg', svg: egSVG, formula: egFormula }
+  eg: { name: '이집트 상형문자', short: '이집트 상형', cat: 'ancient', max: 999, kind: 'svg', svg: egSVG, formula: egFormula },
+  maya: { name: '마야 20진법', short: '마야', cat: 'ancient', max: 399, kind: 'svg', svg: mayaSVG, formula: mayaFormula }
 };
 
 /* ── French 1–999 ── */
@@ -696,6 +708,88 @@ function daFormula(n) {
   const base = { 2: '2×10', 3: '3×10', 4: '4×10', 5: '2.5×20', 6: '3×20', 7: '3.5×20', 8: '4×20', 9: '4.5×20' }[t];
   return u ? u + ' + ' + base : base;
 }
+
+/* ── Georgian 1–99 (vigesimal: 20/40/60/80 + da + 1–19) ──
+   Verified against Wikipedia "Georgian numerals", kvela.app, kargi.app, omniglot & pinhok:
+   11–19 = თერთმეტი … ცხრამეტი; 20 ოცი, 40 ორმოცი, 60 სამოცი, 80 ოთხმოცი; drop final ი + და + 1–19 (one word). ── */
+const KA_SMALL = ['', 'ერთი', 'ორი', 'სამი', 'ოთხი', 'ხუთი', 'ექვსი', 'შვიდი', 'რვა', 'ცხრა', 'ათი',
+  'თერთმეტი', 'თორმეტი', 'ცამეტი', 'თოთხმეტი', 'თხუთმეტი', 'თექვსმეტი', 'ჩვიდმეტი', 'თვრამეტი', 'ცხრამეტი'];
+const KA_TWENTIES = ['', 'ოცი', 'ორმოცი', 'სამოცი', 'ოთხმოცი'];
+const KA_STEMS = ['', 'ოც', 'ორმოც', 'სამოც', 'ოთხმოც'];
+function ka(n) {
+  if (n < 20) return KA_SMALL[n];
+  const q = Math.floor(n / 20), r = n % 20;
+  if (!r) return KA_TWENTIES[q];
+  return KA_STEMS[q] + 'და' + KA_SMALL[r];
+}
+function kaFormula(n) {
+  if (n < 20) return String(n);
+  const q = Math.floor(n / 20), r = n % 20;
+  const p = [q + '×20'];
+  if (r) p.push(String(r));
+  return p.join(' + ');
+}
+
+/* ── Traditional Welsh 1–99 (vigesimal; standard forms per cy.wikipedia "Rhifau yn y Gymraeg",
+   Wikipedia "Welsh numerals", Wiktionary Appendix:Welsh numbers, Coleg Cymraeg Cenedlaethol):
+   18 = deunaw (2×9), 15 = pymtheg (5+10); 21–39 = 1–19 + ar hugain (hugain, ddeg, bymtheg);
+   41+ = + a deugain / a thrigain (trigain, aspirate) / a phedwar ugain (pedwar, aspirate).
+   Standard masculine forms, one consistent scheme (the "deugain ac un" order is dialectal). ── */
+const CY_SMALL = ['', 'un', 'dau', 'tri', 'pedwar', 'pump', 'chwech', 'saith', 'wyth', 'naw', 'deg',
+  'un ar ddeg', 'deuddeg', 'tri ar ddeg', 'pedwar ar ddeg', 'pymtheg',
+  'un ar bymtheg', 'dau ar bymtheg', 'deunaw', 'pedwar ar bymtheg'];
+function cy(n) {
+  if (n < 20) return CY_SMALL[n];
+  if (n === 20) return 'ugain';
+  if (n < 40) return CY_SMALL[n - 20] + ' ar hugain';
+  if (n === 40) return 'deugain';
+  if (n < 60) return CY_SMALL[n - 40] + ' a deugain';
+  if (n === 60) return 'trigain';
+  if (n < 80) return CY_SMALL[n - 60] + ' a thrigain';
+  if (n === 80) return 'pedwar ugain';
+  return CY_SMALL[n - 80] + ' a phedwar ugain';
+}
+function cyFormula(n) {
+  if (n <= 10) return String(n);
+  if (n === 18) return '2×9';
+  if (n === 12) return '10 + 2';
+  if (n === 15) return '10 + 5';
+  if (n < 20) {
+    if (n === 11 || n === 13 || n === 14) return '10 + ' + (n - 10);
+    return '15 + ' + (n - 15);
+  }
+  if (n === 20) return '20';
+  if (n < 40) return '20 + ' + (n - 20);
+  if (n === 40) return '2×20';
+  if (n < 60) return '40 + ' + (n - 40);
+  if (n === 60) return '3×20';
+  if (n < 80) return '60 + ' + (n - 60);
+  if (n === 80) return '4×20';
+  return '80 + ' + (n - 80);
+}
+
+/* ── Eastern Arabic-Indic & Thai 1–999 (same left-to-right place order as Western digits) ──
+   Arabic-Indic ٠١٢٣٤٥٦٧٨٩ (U+0660–0669): most significant digit on the left, even in Arabic text.
+   Thai ๐๑๒๓๔๕๖๗๘๙ (U+0E50–0E59): lookalike pairs ๒/๓, ๔/๕, ๗/๙. ── */
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const TH_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
+function digitString(n, digits) {
+  let s = '', x = n;
+  while (x > 0) { s = digits[x % 10] + s; x = Math.floor(x / 10); }
+  return s;
+}
+function ar(n) { return digitString(n, AR_DIGITS); }
+function th(n) { return digitString(n, TH_DIGITS); }
+function placeFormula(n) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  const p = [];
+  if (h) p.push(h + '×100');
+  if (t) p.push(t + '×10');
+  if (u) p.push(String(u));
+  return p.join(' + ');
+}
+function arFormula(n) { return placeFormula(n); }
+function thFormula(n) { return placeFormula(n); }
 
 /* ── Roman 1–999 (standard subtractive) ── */
 const ROMAN_TABLE = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
@@ -849,8 +943,50 @@ function egSVG(n) {
   return '<svg class="num-svg" viewBox="0 -4 76 ' + (total + 8) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + g + '</svg>';
 }
 
+/* ── Maya base-20 (1–399): dot = 1, bar = 5, shell = 0. Two levels stacked vertically:
+   top = ×20 place, bottom = ×1 place, with a clear vertical gap. Place-value labels are opt-in
+   (guide drawer only) so a live question shows the glyphs alone and nothing spoils the answer. ── */
+function mayaFormula(n) {
+  const q = Math.floor(n / 20), r = n % 20;
+  if (!q) return String(r);
+  return q + '×20 + ' + (r ? String(r) : '0');
+}
+function mayaDigit(d, cx, cy) {
+  if (d === 0) {
+    return '<path class="ink-line ms" d="M' + (cx - 15) + ' ' + (cy + 2) + 'Q' + (cx - 15) + ' ' + (cy - 9) + ' ' + cx + ' ' + (cy - 9) + 'Q' + (cx + 15) + ' ' + (cy - 9) + ' ' + (cx + 15) + ' ' + (cy + 2) + 'Q' + (cx + 10) + ' ' + (cy + 9) + ' ' + cx + ' ' + (cy + 9) + 'Q' + (cx - 10) + ' ' + (cy + 9) + ' ' + (cx - 15) + ' ' + (cy + 2) + 'Z"/>'
+      + '<path class="ink-line ms" d="M' + (cx - 8) + ' ' + (cy + 1) + 'Q' + cx + ' ' + (cy - 5) + ' ' + (cx + 8) + ' ' + (cy + 1) + '"/>';
+  }
+  const bars = Math.floor(d / 5), dots = d % 5;
+  const H = (dots ? 9 : 0) + (dots && bars ? 2 : 0) + (bars ? bars * 9 - 2 : 0);
+  const top = cy - H / 2;
+  let s = '';
+  for (let j = 0; j < dots; j++) {
+    const dx = cx + (j - (dots - 1) / 2) * 13;
+    s += '<circle class="clay md" cx="' + dx + '" cy="' + (top + 4.5) + '" r="4.5"/>';
+  }
+  const barsTop = top + (dots ? 11 : 0);
+  for (let i = 0; i < bars; i++) {
+    s += '<rect class="clay mb" x="' + (cx - 20) + '" y="' + (barsTop + i * 9) + '" width="40" height="7" rx="3.5"/>';
+  }
+  return s;
+}
+function mayaSVG(n, showLabels) {
+  const q = Math.floor(n / 20), r = n % 20;
+  const cx = 74;
+  const body = q ? mayaDigit(q, cx, 26) + mayaDigit(r, cx, 96) : mayaDigit(r, cx, 61);
+  const labels = q
+    ? '<text class="svglbl" x="134" y="30" text-anchor="middle">×20</text><text class="svglbl" x="134" y="100" text-anchor="middle">×1</text>'
+    : '<text class="svglbl" x="134" y="65" text-anchor="middle">×1</text>';
+  return '<svg class="num-svg" viewBox="0 0 160 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+    + body + (showLabels ? labels : '') + '</svg>';
+}
+
 /* ── deterministic RNG + close-pair generator ── */
-const ERA_POOLS = { mix: ['fr', 'de', 'da', 'ro', 'han', 'ba', 'eg'], modern: ['fr', 'de', 'da'], ancient: ['ro', 'han', 'ba', 'eg'] };
+const ERA_POOLS = {
+  mix: ['fr', 'de', 'da', 'ka', 'cy', 'ar', 'th', 'ro', 'han', 'ba', 'eg', 'maya'],
+  modern: ['fr', 'de', 'da', 'ka', 'cy', 'ar', 'th'],
+  ancient: ['ro', 'han', 'ba', 'eg', 'maya']
+};
 const BANDS = [[11, 19, 7], [20, 49, 20], [50, 69, 20], [70, 99, 31], [100, 999, 22]];
 const DIFFS = [[1, 40], [2, 20], [3, 14], [4, 10], [5, 7], [6, 5], [7, 4]];
 
@@ -995,10 +1131,15 @@ const I18N = {
       fr: { name: '프랑스어', short: '프랑스어' },
       de: { name: '독일어', short: '독일어' },
       da: { name: '덴마크어', short: '덴마크어' },
+      ka: { name: '조지아어', short: '조지아어' },
+      cy: { name: '웨일스어 전통 숫자', short: '웨일스어' },
+      ar: { name: '동부 아랍 숫자', short: '동부 아랍' },
+      th: { name: '태국 숫자', short: '태국 숫자' },
       ro: { name: '로마 숫자', short: '로마 숫자' },
       han: { name: '한자 대수', short: '한자 대수' },
       ba: { name: '바빌로니아 60진법', short: '바빌로니아' },
-      eg: { name: '이집트 상형문자', short: '이집트 상형' }
+      eg: { name: '이집트 상형문자', short: '이집트 상형' },
+      maya: { name: '마야 20진법', short: '마야' }
     },
     hintRule: {
       fr: '70·71·79는 <b>soixante</b>(60)에 10~19를 붙여요(soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b>(4×20), 81부터는 s 없이 quatre-vingt-…, 90부터는 <b>quatre-vingt-dix</b>(4×20+10).',
@@ -1007,7 +1148,12 @@ const I18N = {
       ro: 'I=1, V=5, X=10, L=50, C=100, D=500, M=1000. 작은 기호가 큰 기호 앞에 오면 빼요: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.',
       han: '壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. 빈 자리는 零(壹佰零壹 = 101). 십의 자리가 1이면 壹拾: 11 = 壹拾壹.',
       ba: '60진법! 왼쪽 자리는 <b>×60</b>, 오른쪽 자리는 <b>×1</b>. 각 자리 안에서 &lt; 모양 쐐기는 10, ▼ 쐐기는 1. 자리가 비면 0(예: 1×60 = 60).',
-      eg: '기호를 그냥 더해요: ㅣ = 1, ∩(발뒤꿈치뼈) = 10, 나선(밧줄) = 100. 예: 345 = 3×100 + 4×10 + 5.'
+      eg: '기호를 그냥 더해요: ㅣ = 1, ∩(발뒤꿈치뼈) = 10, 나선(밧줄) = 100. 예: 345 = 3×100 + 4×10 + 5.',
+      ka: '20진법! 40 = <b>ორმოცი</b>(2×20), 60 = <b>სამოცი</b>(3×20), 80 = <b>ოთხმოცი</b>(4×20). 21~99는 20의 배수 + <b>და</b>(그리고) + 1~19: 30 = ოცდაათი(20+10), 97 = ოთხმოცდაჩვიდმეტი(4×20+17). 11~19: თერთმეტი 11, ცამეტი 13, ჩვიდმეტი 17, ცხრამეტი 19.',
+      cy: '20진법! 20 = <b>ugain</b>, 40 = <b>deugain</b>(2×20), 60 = <b>trigain</b>(3×20), 80 = <b>pedwar ugain</b>(4×20). 18 = deunaw(2×9), 15 = pymtheg(5+10). 21~39는 1~19 + <b>ar hugain</b>, 41부터는 + <b>a deugain</b>·<b>a thrigain</b>·<b>a phedwar ugain</b>. 변이: deg→ddeg, pymtheg→bymtheg, ugain→hugain.',
+      ar: '٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9. 서양 숫자처럼 <b>왼쪽이 높은 자리</b>(10진법 위치 표기)예요. ٥는 0처럼, ٦은 7처럼 보이니 주의! 오늘날 이집트·사우디·레반트에서 쓰여요.',
+      th: '๐=0 ๑=1 ๒=2 ๓=3 ๔=4 ๕=5 ๖=6 ๗=7 ๘=8 ๙=9. 서양 숫자처럼 <b>왼쪽이 높은 자리</b>(10진법 위치 표기). ๒/๓, ๔/๕, ๗/๙가 닮았으니 주의!',
+      maya: '점 = 1, 가로 막대 = 5, 조개 = 0. 20진법이라 위 칸은 <b>×20</b>, 아래 칸은 <b>×1</b>이에요. 예: 88 = 위 4점(4×20) + 아래 막대 1·점 3(+8).'
     },
     qcount: n => '문제 <b>' + n + '</b> / 10',
     qok: n => '정답 ' + n,
@@ -1058,10 +1204,15 @@ const I18N = {
       fr: { name: 'French', short: 'French' },
       de: { name: 'German', short: 'German' },
       da: { name: 'Danish', short: 'Danish' },
+      ka: { name: 'Georgian', short: 'Georgian' },
+      cy: { name: 'Traditional Welsh', short: 'Welsh' },
+      ar: { name: 'Eastern Arabic Numerals', short: 'Eastern Arabic' },
+      th: { name: 'Thai Numerals', short: 'Thai' },
       ro: { name: 'Roman Numerals', short: 'Roman' },
       han: { name: 'Hanja Financial', short: 'Hanja Financial' },
       ba: { name: 'Babylonian Base-60', short: 'Babylonian' },
-      eg: { name: 'Egyptian Hieroglyphs', short: 'Egyptian' }
+      eg: { name: 'Egyptian Hieroglyphs', short: 'Egyptian' },
+      maya: { name: 'Maya Base-20', short: 'Maya' }
     },
     hintRule: {
       fr: '70–79 are built on <b>soixante</b> (60) plus 10–19 (soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b> (4×20); from 81 the s is dropped (quatre-vingt-…), and 90–99 is <b>quatre-vingt-dix</b> (4×20 + 10).',
@@ -1070,7 +1221,12 @@ const I18N = {
       ro: 'I=1, V=5, X=10, L=50, C=100, D=500, M=1000. A smaller symbol before a larger one is subtracted: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.',
       han: '壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. An empty place is 零 (壹佰零壹 = 101). A tens digit of 1 is written 壹拾: 11 = 壹拾壹.',
       ba: 'Base 60! The left place is <b>×60</b>, the right place is <b>×1</b>. Within each place, a &lt; wedge is 10 and a ▼ wedge is 1. An empty place is zero (e.g. 1×60 = 60).',
-      eg: 'Just add the symbols: ㅣ = 1, ∩ (heel bone) = 10, spiral (coil of rope) = 100. Example: 345 = 3×100 + 4×10 + 5.'
+      eg: 'Just add the symbols: ㅣ = 1, ∩ (heel bone) = 10, spiral (coil of rope) = 100. Example: 345 = 3×100 + 4×10 + 5.',
+      ka: 'Base 20! 40 = <b>ორმოცი</b> (2×20), 60 = <b>სამოცი</b> (3×20), 80 = <b>ოთხმოცი</b> (4×20). From 21 to 99: a multiple of 20 + <b>და</b> ("and") + 1–19: 30 = ოცდაათი (20 + 10), 97 = ოთხმოცდაჩვიდმეტი (4×20 + 17). Teens: თერთმეტი 11, ცამეტი 13, ჩვიდმეტი 17, ცხრამეტი 19.',
+      cy: 'Base 20! 20 = <b>ugain</b>, 40 = <b>deugain</b> (2×20), 60 = <b>trigain</b> (3×20), 80 = <b>pedwar ugain</b> (4×20). 18 = deunaw (2×9), 15 = pymtheg (5 + 10). 21–39 add <b>ar hugain</b>; from 41 add <b>a deugain</b> / <b>a thrigain</b> / <b>a phedwar ugain</b>. Watch the mutations: deg→ddeg, pymtheg→bymtheg, ugain→hugain.',
+      ar: '٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9. Written <b>left to right like Western digits</b> (most significant digit on the left). Note ٥ looks like 0 and ٦ like 7! Still used today in Egypt, Saudi Arabia and the Levant.',
+      th: '๐=0 ๑=1 ๒=2 ๓=3 ๔=4 ๕=5 ๖=6 ๗=7 ๘=8 ๙=9. Written <b>left to right like Western digits</b> (most significant digit on the left). Watch the lookalikes ๒/๓, ๔/๕, ๗/๙!',
+      maya: 'Dot = 1, bar = 5, shell = 0. Base 20: the top level is <b>×20</b>, the bottom level is <b>×1</b>. Example: 88 = 4 dots on top (4×20) + one bar and three dots below (+8).'
     },
     qcount: n => 'Question <b>' + n + '</b> / 10',
     qok: n => 'Correct ' + n,
@@ -1180,7 +1336,7 @@ function buildHints() {
   const checkSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const crossSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   window.__tileIcons = { check: checkSVG, cross: crossSVG };
-  const exText = (word, val, lc) => '<div class="h-ex"><span class="h-ex-num" lang="' + lc + '">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  const exText = (word, val, lc) => '<div class="h-ex"><span class="h-ex-num" lang="' + lc + '" dir="ltr">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
   const exOrig = (word, val) => '<div class="h-ex"><span class="h-ex-orig">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
   const exSvg = (svg, val) => '<div class="h-ex"><span class="num-svg-wrap">' + svg + '</span><span class="h-ex-val">= ' + val + '</span></div>';
   const item = (id, ex) => '<div class="h-item"><p class="h-name">' + T.sys[id].name + '</p>' + ex + '<p class="h-rule">' + T.hintRule[id] + '</p></div>';
@@ -1191,6 +1347,10 @@ function buildHints() {
       item('fr', exText(fr(93), '93', 'fr')) +
       item('de', exText(de(89), '89', 'de')) +
       item('da', exText(da(97), '97', 'da')) +
+      item('ka', exText(ka(97), '97', 'ka')) +
+      item('cy', exText(cy(35), '35', 'cy')) +
+      item('ar', exText(ar(58), '58', 'ar')) +
+      item('th', exText(th(47), '47', 'th')) +
     '</div>' +
     '<div class="h-group">' +
       '<h2 class="h-title">' + T.hintGroups.ancient + '</h2>' +
@@ -1198,6 +1358,7 @@ function buildHints() {
       item('han', exOrig(han(345), '345')) +
       item('ba', exSvg(baSVG(71, true), '1×60 + 10 + 1 = 71')) +
       item('eg', exSvg(egSVG(345), '3×100 + 4×10 + 5 = 345')) +
+      item('maya', exSvg(mayaSVG(88, true), '4×20 + 8 = 88') + exSvg(mayaSVG(20, true), '1×20 + 0 = 20')) +
     '</div>';
 }
 
@@ -1205,8 +1366,10 @@ function buildHints() {
 function numHTML(sysId, n) {
   const Sy = SYSTEMS[sysId];
   if (Sy.kind === 'svg') return '<span class="num-svg-wrap">' + Sy.svg(n) + '</span>';
-  if (Sy.kind === 'script') return '<span class="num-script">' + Sy.text(n) + '</span>';
-  return '<span class="num-text" lang="' + Sy.lang + '">' + Sy.text(n) + '</span>';
+  if (Sy.kind === 'script') return '<span class="num-script"' + (Sy.lang ? ' lang="' + Sy.lang + '"' : '') + ' dir="ltr">' + Sy.text(n) + '</span>';
+  const txt = Sy.text(n);
+  const fit = txt.length > 26 ? ' num-xlong' : txt.length > 15 ? ' num-long' : '';
+  return '<span class="num-text' + fit + '" lang="' + Sy.lang + '">' + txt + '</span>';
 }
 
 /* ── state loads ── */
