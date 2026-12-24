@@ -438,6 +438,65 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
 .share-tip { margin: 6px 0 0; font-size: 12.5px; color: var(--bad); }
 .sum-stats { margin: 0; font-size: 12.5px; color: var(--quiet); }
 
+/* ── share actions: X share + copy side by side ── */
+.share-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+}
+.x-slot { display: flex; min-width: 0; }
+.x-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.x-share[hidden] { display: none; }
+.x-share:active { transform: scale(.97); }
+.x-glyph { width: 15px; height: 15px; flex: none; fill: currentColor; }
+.share-copy {
+  min-height: 52px;
+  width: 100%;
+  padding: 0 8px;
+  border: 1.5px solid var(--key);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.share-copy:active { transform: scale(.97); background: var(--fill); }
+@media (hover: hover) {
+  .x-share:hover { opacity: .88; }
+  .share-copy:hover { background: var(--fill); }
+}
+.x-share:focus-visible, .share-copy:focus-visible { outline: 2px solid var(--modern); outline-offset: 2px; }
+@media (max-width: 340px) {
+  .x-share, .share-copy { font-size: 14px; padding: 0 6px; }
+  .x-share { gap: 5px; }
+}
+
 /* ── guide drawer: a quiet text link below the cards, collapsed by default ── */
 .hints { min-width: 0; }
 .hints summary {
@@ -578,6 +637,9 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   </header>
 
   <main id="stage" class="stage"></main>
+
+  <!-- X share: a static <a href> written in the file (the mini-app sandbox opens static anchors). JS moves it into the result card and updates href + label. -->
+  <a class="x-share" id="xShare" href="https://x.com/intent/tweet?text=https%3A%2F%2Fdhk200426.github.io%2Fnumeral-duel%2F" target="_blank" rel="noopener noreferrer" hidden><svg class="x-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span id="xShareLabel">X에 공유</span></a>
 
   <details class="hints" id="hints">
     <summary>
@@ -1184,6 +1246,11 @@ const I18N = {
     shareTip: '복사가 막혀 있어요. 위 문구를 길게 눌러 직접 복사해 주세요.',
     copyBtn: '결과 복사',
     copied: '복사됐어요',
+    shareX: 'X에 공유',
+    xDailyTitle: '어느 숫자가 더 클까?',
+    xStreakTitle: '어느 숫자가 더 클까? 무한 스트릭',
+    xStreakLine: (run, best) => '연속 ' + run + '연승 (최고 ' + best + ')',
+    xStreakSub: '12가지 고대·현대 숫자 비교 도전!',
     resetBtn: '같은 문제 다시 풀기',
     resetArmed: '정말 지우고 다시 풀까요?',
     footTag: '숫자로 노는 하루 한 판',
@@ -1257,6 +1324,11 @@ const I18N = {
     shareTip: 'Copying is blocked. Long-press the text above to copy it by hand.',
     copyBtn: 'Copy result',
     copied: 'Copied!',
+    shareX: 'Share on X',
+    xDailyTitle: 'Numeral Duel',
+    xStreakTitle: 'Numeral Duel · Endless Streak',
+    xStreakLine: (run, best) => run + ' in a row (Best ' + best + ')',
+    xStreakSub: '12 ancient & modern numeral systems!',
     resetBtn: 'Play these 10 again',
     resetArmed: 'Erase progress and restart?',
     footTag: 'One daily round of number play',
@@ -1329,6 +1401,68 @@ function newStreakQuestion() {
 let streakState = { keys: new Set(), vals: new Set() };
 let refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
 let copyTimer = null;
+
+/* ── X (Twitter) share intent ── */
+const SHARE_LINK = 'https://dhk200426.github.io/numeral-duel/';
+const X_INTENT = 'https://x.com/intent/tweet?text=';
+const xShareEl = document.getElementById('xShare');
+const xShareLabel = document.getElementById('xShareLabel');
+function xIntentUrl(text) { return X_INTENT + encodeURIComponent(text); }
+function dailyShareTweet(score, grid) {
+  const T = tr();
+  return T.xDailyTitle + ' ' + today + ' (' + eraLabel(era) + ')\n' + score + '/10\n' + grid + '\n\n' + SHARE_LINK;
+}
+function streakShareTweet(run, best) {
+  const T = tr();
+  return T.xStreakTitle + '\n' + T.xStreakLine(run, best) + '\n' + T.xStreakSub + '\n\n' + SHARE_LINK;
+}
+function mountXShare(slot, url, label) {
+  if (!slot || !xShareEl) return;
+  xShareEl.setAttribute('href', url);
+  if (xShareLabel) xShareLabel.textContent = label;
+  xShareEl.hidden = false;
+  if (xShareEl.parentNode) xShareEl.parentNode.removeChild(xShareEl);
+  slot.appendChild(xShareEl);
+}
+function wireCopyButton(btn, textEl, tipEl) {
+  const T = tr();
+  const copied = () => {
+    btn.textContent = T.copied;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { btn.textContent = T.copyBtn; }, 1800);
+  };
+  const selectShare = () => {
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(textEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      return true;
+    } catch (e) { return false; }
+  };
+  const copyFallback = () => {
+    let ok = false;
+    try {
+      if (selectShare()) ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ok) copied();
+    else {
+      selectShare();
+      if (tipEl) tipEl.hidden = false;
+    }
+  };
+  btn.addEventListener('click', () => {
+    const text = textEl.textContent;
+    try {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(copied, copyFallback);
+        return;
+      }
+    } catch (e) {}
+    copyFallback();
+  });
+}
 
 /* ── guide drawer ── */
 function buildHints() {
@@ -1487,7 +1621,12 @@ function showReveal() {
     const sub = S.newBest ? T.overSubNewBest(S.lastRun)
       : S.best > 0 ? T.overSubBest(S.best, S.lastRun)
       : T.overSubTry;
+    const tweet = streakShareTweet(S.lastRun, S.best);
     actionHTML = '<div class="over"><p class="over-title">' + title + '</p><p class="over-sub">' + sub + '</p></div>' +
+      '<div class="share-box"><p class="share-label">' + T.shareLabel + '</p><p class="share-text" id="shareText">' + tweet + '</p>' +
+      '<p class="share-tip" id="shareTip" hidden>' + T.shareTip + '</p></div>' +
+      '<div class="share-actions"><span class="x-slot" id="xShareSlot"></span>' +
+      '<button type="button" class="share-copy" id="copyBtn">' + T.copyBtn + '</button></div>' +
       '<button type="button" class="primary" id="primaryBtn">' + T.retry + '</button>';
   } else {
     actionHTML = '<button type="button" class="primary" id="primaryBtn">' + T.next + '<span class="arrow" aria-hidden="true">→</span></button>';
@@ -1498,6 +1637,11 @@ function showReveal() {
     '<div class="formulas">' + frow('A', q.a, correct === 'A') + frow('B', q.b, correct === 'B') + '</div>' +
     actionHTML;
   refs.resultEl.classList.add('show');
+  if (refs.kind === 'streak' && S.over) {
+    mountXShare(document.getElementById('xShareSlot'), xIntentUrl(streakShareTweet(S.lastRun, S.best)), T.shareX);
+    const copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) wireCopyButton(copyBtn, document.getElementById('shareText'), document.getElementById('shareTip'));
+  }
   const btn = document.getElementById('primaryBtn');
   refs.primaryBtn = btn;
   btn.addEventListener('click', onPrimary);
@@ -1534,49 +1678,14 @@ function renderSummary() {
     '<div class="sum-tiles" role="img" aria-label="' + T.tilesAria(score, 10 - score) + '">' + tiles + '</div>' +
     '<div class="share-box"><p class="share-label">' + T.shareLabel + '</p><p class="share-text" id="shareText">' + share + '</p>' +
     '<p class="share-tip" id="shareTip" hidden>' + T.shareTip + '</p></div>' +
-    '<button type="button" class="primary" id="copyBtn">' + T.copyBtn + '</button>' +
+    '<div class="share-actions"><span class="x-slot" id="xShareSlot"></span>' +
+    '<button type="button" class="share-copy" id="copyBtn">' + T.copyBtn + '</button></div>' +
     '<button type="button" class="ghost" id="resetBtn">' + T.resetBtn + '</button>' +
     (statsLine ? '<p class="sum-stats">' + statsLine + '</p>' : '') +
     '</section>';
 
-  const shareEl = document.getElementById('shareText');
-  const selectShare = () => {
-    try {
-      const r = document.createRange();
-      r.selectNodeContents(shareEl);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-      return true;
-    } catch (e) { return false; }
-  };
-  const copyBtn = document.getElementById('copyBtn');
-  const copied = () => {
-    copyBtn.textContent = T.copied;
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => { copyBtn.textContent = T.copyBtn; }, 1800);
-  };
-  const copyFallback = () => {
-    let ok = false;
-    try {
-      if (selectShare()) ok = document.execCommand('copy');
-    } catch (e) { ok = false; }
-    if (ok) copied();
-    else {
-      selectShare();
-      document.getElementById('shareTip').hidden = false;
-    }
-  };
-  copyBtn.addEventListener('click', () => {
-    const text = shareEl.textContent;
-    try {
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(text).then(copied, copyFallback);
-        return;
-      }
-    } catch (e) {}
-    copyFallback();
-  });
+  mountXShare(document.getElementById('xShareSlot'), xIntentUrl(dailyShareTweet(score, grid)), T.shareX);
+  wireCopyButton(document.getElementById('copyBtn'), document.getElementById('shareText'), document.getElementById('shareTip'));
 
   const resetBtn = document.getElementById('resetBtn');
   let armed = false, armTimer = null;
@@ -1761,6 +1870,7 @@ function applyStatic() {
   if (footTag) footTag.textContent = T.footTag;
   const kofiLink = document.getElementById('kofiLink');
   if (kofiLink) kofiLink.textContent = T.kofi;
+  if (xShareLabel) xShareLabel.textContent = T.shareX;
 }
 document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
   btn.addEventListener('click', () => {
