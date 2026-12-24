@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>어느 숫자가 더 클까? | Numeral Duel</title>
+<meta name="description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임. 가입도 광고도 없이 무료로 즐겨요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dhk200426.github.io/numeral-duel/">
+<meta name="theme-color" content="#F3EDE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="Numeral Duel">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numeral Duel">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="어느 숫자가 더 클까? | Numeral Duel">
+<meta property="og:description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
+<meta property="og:url" content="https://dhk200426.github.io/numeral-duel/">
+<meta property="og:image" content="https://dhk200426.github.io/numeral-duel/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="로마 숫자 XCIX와 프랑스어 quatre-vingt-treize를 비교하는 숫자 대결 카드">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="어느 숫자가 더 클까? | Numeral Duel">
+<meta name="twitter:description" content="프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.">
+<meta name="twitter:image" content="https://dhk200426.github.io/numeral-duel/og-image.png">
+<meta name="twitter:image:alt" content="로마 숫자 XCIX와 프랑스어 quatre-vingt-treize를 비교하는 숫자 대결 카드">
+<!-- Favicon (inline SVG, no extra request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231D1A16'/%3E%3Ctext x='29' y='67' font-family='Georgia,serif' font-size='46' font-weight='700' text-anchor='middle' fill='%23F0905F'%3EA%3C/text%3E%3Ctext x='71' y='67' font-family='Verdana,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%238FB8FF'%3EB%3C/text%3E%3C/svg%3E">
+<!-- Fonts: Hahmlet + JetBrains Mono (Google Fonts), Pretendard (official jsDelivr CDN). System fallbacks in CSS keep it sharp offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..900&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"어느 숫자가 더 클까? | Numeral Duel","url":"https://dhk200426.github.io/numeral-duel/","description":"프랑스어·독일어·덴마크어·로마 숫자·한자 대수·바빌로니아 60진법·이집트 상형문자. 7가지 숫자 체계로 두 수 중 더 큰 쪽을 고르는 10문제 데일리 게임.","inLanguage":"ko","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+/* Look — museum-meets-arcade.
+   Three directions this could be: (1) a neon night arcade cabinet: glow and scanlines;
+   (2) a slate chalkboard classroom: chalk dust on dark green; (3) a warm limestone museum gallery:
+   two specimen tablets standing side by side, ancient scripts in terracotta artifact ink and
+   modern languages in cobalt. This page is (3): numerals are artifacts you read against each
+   other, and the arcade is in the big tactile tablets and the instant reveal.
+   Ground: warm limestone #F3EDE3 (night gallery #14120F). One centered column; two tablets;
+   the verdict and formulas sit below on a label plaque. */
+
+:root {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: Hahmlet, "Pretendard Variable", Pretendard, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ground: #F3EDE3;
+  --card: #FBF7F0;
+  --card-press: #F1E9DB;
+  --fill: #E9E0D2;
+  --edge: #D8CCB9;
+  --text: #1D1A16;
+  --quiet: #665D52;
+  --key: #1D1A16;
+  --on-key: #FBF7F0;
+  --modern: #1F4E8C;
+  --ancient: #A9461E;
+  --clay: #A9461E;
+  --good: #1A6744;
+  --good-bg: #E4EFE6;
+  --good-edge: #3C8A63;
+  --bad: #A8281F;
+  --bad-bg: #F6E2DE;
+  --bad-edge: #BE5147;
+  --mut-bg: #EFE8DC;
+  --on-good: #FFFFFF;
+  --on-bad: #FFFFFF;
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #14120F;
+    --card: #201D18;
+    --card-press: #29251F;
+    --fill: #2B2721;
+    --edge: #3B352C;
+    --text: #F5EFE4;
+    --quiet: #B9AE9D;
+    --key: #F5EFE4;
+    --on-key: #1A1713;
+    --modern: #8FB8FF;
+    --ancient: #F0905F;
+    --clay: #F0905F;
+    --good: #6FD9A0;
+    --good-bg: #1F2E24;
+    --good-edge: #4FB583;
+    --bad: #FF8A7E;
+    --bad-bg: #36211D;
+    --bad-edge: #D96A60;
+    --mut-bg: #26221C;
+    --on-good: #14120F;
+    --on-bad: #14120F;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+:where(button, summary):focus-visible { outline: 2px solid var(--modern); outline-offset: 2px; }
+
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 14px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── top ── */
+.top { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; min-width: 0; }
+.top h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(22px, 5.8vw, 30px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.controls { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--fill);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+.seg-btn {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.seg-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); font-weight: 700; }
+.seg-btn:active { transform: scale(.97); }
+.seg-btn:focus-visible { outline-color: var(--text); outline-offset: -4px; }
+.seg-btn[aria-pressed="true"]:focus-visible { outline-color: var(--on-key); }
+
+/* ── stage / play ── */
+.stage { min-width: 0; }
+.play { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 2px 0;
+  min-width: 0;
+  min-height: 24px;
+}
+.qcount { font-size: 13.5px; color: var(--quiet); white-space: nowrap; }
+.qcount b { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--text); }
+.meta-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.qok { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
+.dots { display: flex; align-items: center; gap: 5px; }
+.dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--edge); }
+.dot.ok { background: var(--good); }
+.dot.no { background: var(--bad); }
+.dot.now { background: var(--card); box-shadow: 0 0 0 2px var(--key); }
+.streak-now { font-size: 13.5px; color: var(--quiet); }
+.streak-now b { font-family: var(--font-serif); font-size: 24px; font-weight: 800; color: var(--text); margin-left: 3px; line-height: 1; }
+.streak-best { font-size: 13px; color: var(--quiet); white-space: nowrap; }
+.streak-best b { font-family: var(--font-mono); font-size: 14px; color: var(--text); }
+
+/* ── the two tablets ── */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+}
+.card {
+  position: relative;
+  min-width: 0;
+  min-height: 232px;
+  padding: 12px 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform .12s ease-out, background-color .16s ease-out, border-color .16s ease-out;
+}
+.card:active:not(:disabled) { transform: scale(.97); background: var(--card-press); }
+@media (hover: hover) {
+  .card:not(:disabled):hover { border-color: var(--text); }
+}
+.card:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
+.card.win { background: var(--good-bg); border-color: var(--good-edge); }
+.card.bad { background: var(--bad-bg); border-color: var(--bad-edge); }
+.card.dim { background: var(--mut-bg); border-color: var(--edge); }
+.card:focus-visible { outline-offset: 2px; }
+.card-head { display: flex; align-items: center; gap: 7px; min-width: 0; width: 100%; }
+.letter { font-family: var(--font-serif); font-weight: 800; font-size: 17px; line-height: 1; flex: none; }
+.sys-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cat { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--modern); flex: none; }
+.cat.ancient { background: var(--ancient); }
+.num-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+.num-text {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(19px, 5.6vw, 40px);
+  line-height: 1.24;
+  letter-spacing: -0.005em;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.num-script {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(30px, 8.6vw, 56px);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.num-svg-wrap {
+  width: 100%;
+  height: clamp(150px, 40vw, 190px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.num-svg { display: block; width: 100%; height: 100%; }
+.clay { fill: var(--clay); }
+.ink-line { fill: none; stroke: var(--clay); stroke-width: 2.0; stroke-linecap: round; stroke-linejoin: round; }
+.ink-fill { fill: var(--clay); }
+.svglbl { fill: var(--quiet); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+
+/* ── reveal plaque ── */
+.result {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+.result.show { display: flex; animation: rise .18s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.verdict { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.verdict.ok { color: var(--good); }
+.verdict.bad { color: var(--bad); }
+.vdot { display: block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+.formulas { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.frow {
+  background: var(--fill);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.frow.win { background: var(--good-bg); }
+.frow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.fwho { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--quiet); min-width: 0; }
+.fwho b { font-family: var(--font-serif); font-size: 15px; font-weight: 800; color: var(--text); }
+.frow.win .fwho b { color: var(--good); }
+.fval { font-family: var(--font-mono); font-size: 19px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.frow.win .fval { color: var(--good); }
+.fexpr { font-family: 'JetBrains Mono', "Pretendard Variable", Pretendard, ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.primary {
+  min-height: 52px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.primary:active { transform: scale(.97); }
+.primary .arrow { font-family: var(--font-mono); font-weight: 400; font-size: 18px; line-height: 1; }
+.ghost {
+  min-height: 44px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.ghost:active { transform: scale(.97); background: var(--fill); }
+.ghost.confirm { color: var(--bad); background: var(--bad-bg); }
+.over {
+  background: var(--fill);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.over-title { margin: 0; font-size: 15px; font-weight: 800; }
+.over-title b { font-family: var(--font-serif); font-size: 21px; }
+.over-sub { margin: 0; font-size: 12.5px; color: var(--quiet); }
+.over-sub b { font-family: var(--font-mono); color: var(--text); }
+
+/* ── daily summary ── */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  min-width: 0;
+}
+.sum-date { margin: 0; font-size: 13px; color: var(--quiet); }
+.sum-score { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+.sum-score b { font-family: var(--font-serif); font-size: 52px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+.sum-score span { font-family: var(--font-mono); font-size: 19px; color: var(--quiet); }
+.sum-msg { margin: 0; font-size: 15px; font-weight: 600; }
+.sum-tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 340px; }
+.tile { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.tile.ok { background: var(--good); color: var(--on-good); }
+.tile.no { background: var(--bad); color: var(--on-bad); }
+.tile svg { width: 62%; height: 62%; display: block; }
+.share-box { background: var(--fill); border-radius: var(--radius-sm); padding: 11px 12px; }
+.share-label { margin: 0 0 4px; font-size: 12px; color: var(--quiet); font-weight: 600; }
+.share-text { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
+.share-tip { margin: 6px 0 0; font-size: 12.5px; color: var(--bad); }
+.sum-stats { margin: 0; font-size: 12.5px; color: var(--quiet); }
+
+/* ── hints drawer ── */
+.hints {
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+}
+.hints summary {
+  list-style: none;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hints summary::-webkit-details-marker { display: none; }
+.hints summary:focus-visible { outline-offset: -3px; }
+.hints-title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.hints-sub { font-size: 12.5px; color: var(--quiet); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chev { width: 20px; height: 20px; flex: none; color: var(--quiet); transition: transform .18s ease-out; }
+.hints[open] .chev { transform: rotate(180deg); }
+.hint-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 14px; }
+.h-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.h-title { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.h-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.h-name { margin: 0; font-size: 14px; font-weight: 700; }
+.h-ex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.h-ex-num { font-family: var(--font-serif); font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.h-ex-orig { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: 0.03em; }
+.h-ex .num-svg-wrap { width: 128px; height: 108px; flex: none; }
+.h-ex-val { font-family: var(--font-mono); font-size: 13px; color: var(--quiet); }
+.h-rule { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+.h-rule b { color: var(--text); font-weight: 700; }
+
+/* ── footer ── */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 12px;
+  color: var(--quiet);
+  text-align: center;
+}
+.foot-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+.foot-kofi {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+.foot-kofi[hidden] { display: none; }
+@media (hover: hover) {
+  .foot-kofi:hover { background: var(--fill); border-color: var(--text); }
+}
+.foot-kofi:focus-visible { outline: 2px solid var(--modern); outline-offset: 2px; }
+
+/* ── wide ── */
+@media (min-width: 720px) {
+  .app { max-width: 760px; padding-top: 24px; gap: 14px; }
+  .controls { flex-direction: row; gap: 10px; }
+  .controls .seg { flex: 1; }
+  .cards { gap: 14px; }
+  .card { min-height: 312px; padding: 16px 16px 18px; gap: 10px; }
+  .letter { font-size: 19px; }
+  .sys-wrap { font-size: 13.5px; }
+  .num-text { font-size: clamp(28px, 4.2vw, 46px); }
+  .num-script { font-size: clamp(42px, 6vw, 66px); }
+  .num-svg-wrap { height: 228px; }
+  .seg-btn { font-size: 15px; }
+}
+
+@media (min-width: 1024px) {
+  .app { max-width: 860px; padding-top: 36px; gap: 16px; }
+  .card { min-height: 348px; padding: 18px 18px 20px; }
+  .num-text { font-size: clamp(34px, 3.2vw, 52px); }
+  .num-script { font-size: clamp(52px, 4.8vw, 78px); }
+  .num-svg-wrap { height: 256px; }
+  .foot { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>어느 숫자가 더 클까?</h1>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="게임 모드">
+        <button type="button" class="seg-btn" data-mode="daily" aria-pressed="true">오늘의 10문제</button>
+        <button type="button" class="seg-btn" data-mode="streak" aria-pressed="false">무한 스트릭</button>
+      </div>
+      <div class="seg era" role="group" aria-label="숫자 체계">
+        <button type="button" class="seg-btn" data-era="mix" aria-pressed="true">전체 믹스</button>
+        <button type="button" class="seg-btn" data-era="modern" aria-pressed="false">현대어</button>
+        <button type="button" class="seg-btn" data-era="ancient" aria-pressed="false">고대·문자</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage"></main>
+
+  <details class="hints" id="hints">
+    <summary>
+      <span class="hints-title">문자 힌트</span>
+      <span class="hints-sub">쐐기·상형문자 읽는 법</span>
+      <svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="hint-body" id="hintBody"></div>
+  </details>
+
+  <footer class="foot">
+    <span>숫자로 노는 하루 한 판</span>
+    <span aria-hidden="true">·</span>
+    <span class="foot-name">NUMERAL DUEL</span>
+    <a id="kofiLink" class="foot-kofi" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ Ko-fi로 후원하기</a>
+  </footer>
+</div>
+
+<script>
+// ============================ CORE_START ============================
+// Pure converters, formulas, SVG builders, pair generator. No DOM here (unit-tested headlessly).
+
+const SYSTEMS = {
+  fr: { name: '프랑스어', short: '프랑스어', cat: 'modern', max: 999, kind: 'text', lang: 'fr', text: fr, formula: frFormula },
+  de: { name: '독일어', short: '독일어', cat: 'modern', max: 999, kind: 'text', lang: 'de', text: de, formula: deFormula },
+  da: { name: '덴마크어', short: '덴마크어', cat: 'modern', max: 99, kind: 'text', lang: 'da', text: da, formula: daFormula },
+  ro: { name: '로마 숫자', short: '로마 숫자', cat: 'ancient', max: 999, kind: 'script', text: ro, formula: roFormula },
+  han: { name: '한자 대수', short: '한자 대수', cat: 'ancient', max: 999, kind: 'script', text: han, formula: hanFormula },
+  ba: { name: '바빌로니아 60진법', short: '바빌로니아', cat: 'ancient', max: 3599, kind: 'svg', svg: baSVG, formula: baFormula },
+  eg: { name: '이집트 상형문자', short: '이집트 상형', cat: 'ancient', max: 999, kind: 'svg', svg: egSVG, formula: egFormula }
+};
+
+/* ── French 1–999 ── */
+const FR_ONES = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
+function frUnder100(n) {
+  const O = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+  if (n < 20) return O[n];
+  if (n < 70) {
+    const t = Math.floor(n / 10), u = n % 10;
+    const T = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' }[t];
+    if (!u) return T;
+    if (u === 1) return T + ' et un';
+    return T + '-' + O[u];
+  }
+  if (n < 80) {
+    const r = n - 60;
+    if (r === 11) return 'soixante et onze';
+    return 'soixante-' + O[r];
+  }
+  if (n === 80) return 'quatre-vingts';
+  return 'quatre-vingt-' + O[n - 80];
+}
+function fr(n) {
+  const h = Math.floor(n / 100), r = n % 100;
+  if (!h) return frUnder100(r);
+  let s = h === 1 ? 'cent' : FR_ONES[h] + ' cent';
+  if (!r) return s + (h > 1 ? 's' : '');
+  return s + ' ' + frUnder100(r);
+}
+function frFormula(n) {
+  const h = Math.floor(n / 100), r = n % 100;
+  const p = [];
+  if (h) p.push(h === 1 ? '100' : h + '×100');
+  if (r >= 70 && r < 80) {
+    p.push('6×10', String(r - 60));
+  } else if (r >= 80 && r < 90) {
+    p.push('4×20');
+    if (r > 80) p.push(String(r - 80));
+  } else if (r >= 90) {
+    p.push('4×20', String(r - 80));
+  } else if (r >= 20) {
+    const t = Math.floor(r / 10), u = r % 10;
+    p.push(t + '×10');
+    if (u) p.push(String(u));
+  } else if (r > 0) {
+    p.push(String(r));
+  }
+  return p.join(' + ');
+}
+
+/* ── German 1–999 (units before tens) ── */
+const DE_ONES = ['', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+const DE_TENS = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
+function deUnder100(v) {
+  if (v < 20) return DE_ONES[v];
+  const t = Math.floor(v / 10), u = v % 10;
+  if (!u) return DE_TENS[t];
+  return (u === 1 ? 'ein' : DE_ONES[u]) + 'und' + DE_TENS[t];
+}
+function de(n) {
+  const h = Math.floor(n / 100), r = n % 100;
+  let s = '';
+  if (h) s += (h === 1 ? 'ein' : DE_ONES[h]) + 'hundert';
+  if (r) s += deUnder100(r);
+  return s;
+}
+function deFormula(n) {
+  const h = Math.floor(n / 100), r = n % 100;
+  const p = [];
+  if (h) p.push(h === 1 ? '100' : h + '×100');
+  if (r >= 20) {
+    const t = Math.floor(r / 10), u = r % 10;
+    if (u) p.push(String(u));
+    p.push(String(t * 10));
+  } else if (r > 0) {
+    p.push(String(r));
+  }
+  return p.join(' + ');
+}
+
+/* ── Danish 1–99 (vigesimal tens, units first) ── */
+const DA_SMALL = ['', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni', 'ti', 'elleve', 'tolv', 'tretten', 'fjorten', 'femten', 'seksten', 'sytten', 'atten', 'nitten'];
+const DA_ONES = ['', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni'];
+const DA_TENS = { 2: 'tyve', 3: 'tredive', 4: 'fyrre', 5: 'halvtreds', 6: 'tres', 7: 'halvfjerds', 8: 'firs', 9: 'halvfems' };
+function da(n) {
+  if (n < 20) return DA_SMALL[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  if (!u) return DA_TENS[t];
+  return DA_ONES[u] + 'og' + DA_TENS[t];
+}
+function daFormula(n) {
+  if (n < 20) return String(n);
+  const t = Math.floor(n / 10), u = n % 10;
+  const base = { 2: '2×10', 3: '3×10', 4: '4×10', 5: '2.5×20', 6: '3×20', 7: '3.5×20', 8: '4×20', 9: '4.5×20' }[t];
+  return u ? u + ' + ' + base : base;
+}
+
+/* ── Roman 1–999 (standard subtractive) ── */
+const ROMAN_TABLE = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+const ROMAN_PAIRS = { CM: [1000, 100], CD: [500, 100], XC: [100, 10], XL: [50, 10], IX: [10, 1], IV: [5, 1] };
+function roTokens(n) {
+  const out = [];
+  for (const [v, sym] of ROMAN_TABLE) {
+    while (n >= v) { out.push([sym, v]); n -= v; }
+  }
+  return out;
+}
+function ro(n) { return roTokens(n).map(t => t[0]).join(''); }
+function roFormula(n) {
+  const toks = roTokens(n);
+  const parts = [];
+  for (let i = 0; i < toks.length;) {
+    const sym = toks[i][0], v = toks[i][1];
+    if (sym.length === 2) {
+      const pr = ROMAN_PAIRS[sym];
+      parts.push('(' + pr[0] + ' − ' + pr[1] + ')');
+      i++;
+    } else {
+      let j = i;
+      while (j < toks.length && toks[j][0] === sym) j++;
+      const c = j - i;
+      parts.push(c > 1 ? c + '×' + v : String(v));
+      i = j;
+    }
+  }
+  return parts.join(' + ');
+}
+
+/* ── Formal Hanja 1–999 ── */
+const HAN_D = ['', '壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖'];
+function han(n) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  let s = '';
+  if (h) s += HAN_D[h] + '佰';
+  if (t) s += HAN_D[t] + '拾';
+  else if (h && u) s += '零';
+  if (u) s += HAN_D[u];
+  return s;
+}
+function hanFormula(n) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  const p = [];
+  if (h) p.push(h + '×100');
+  if (t) p.push(t + '×10');
+  if (u) p.push(String(u));
+  return p.join(' + ');
+}
+
+/* ── Babylonian base-60 (1–3599): inline SVG wedges ── */
+function baFormula(n) {
+  const q = Math.floor(n / 60), r = n % 60;
+  const p = [];
+  if (q) p.push(q + '×60');
+  if (r === 0) {
+    if (q) p.push('0');
+  } else {
+    const t = Math.floor(r / 10), u = r % 10;
+    if (t) p.push(t + '×10');
+    if (u) p.push(String(u));
+  }
+  return p.join(' + ');
+}
+function baSVG(n) {
+  const q = Math.floor(n / 60), r = n % 60;
+  const tw = (x, y) => '<path class="clay tw" d="M' + (x + 11) + ' ' + (y - 11) + 'L' + (x + 11) + ' ' + (y - 4) + 'L' + (x + 1) + ' ' + y + 'L' + (x + 11) + ' ' + (y + 4) + 'L' + (x + 11) + ' ' + (y + 11) + 'L' + (x - 12) + ' ' + y + 'Z"/>';
+  const uw = (x, y) => '<path class="clay uw" d="M' + (x - 6) + ' ' + (y - 11) + 'L' + (x + 6) + ' ' + (y - 11) + 'L' + (x + 2) + ' ' + (y + 12) + 'L' + (x - 2) + ' ' + (y + 12) + 'Z"/>';
+  const col = (val, left) => {
+    let s = '';
+    const tens = Math.floor(val / 10), units = val % 10;
+    for (let i = 0; i < tens; i++) s += tw(left + 13, 15 + i * 23);
+    for (let i = 0; i < units; i++) {
+      const c = i % 3, row = Math.floor(i / 3);
+      s += uw(left + 46 - 14 + c * 14, 15 + row * 24);
+    }
+    return s;
+  };
+  return '<svg class="num-svg" viewBox="0 0 148 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+    + col(q, 0) + col(r, 78)
+    + '<text class="svglbl" x="35" y="141" text-anchor="middle">×60</text>'
+    + '<text class="svglbl" x="113" y="141" text-anchor="middle">×1</text>'
+    + '</svg>';
+}
+
+/* ── Egyptian additive (1–999): inline SVG glyphs ── */
+function egFormula(n) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  const p = [];
+  if (h) p.push(h + '×100');
+  if (t) p.push(t + '×10');
+  if (u) p.push(String(u));
+  return p.join(' + ');
+}
+function egSpiral(cx, cy) {
+  const turns = 1.75, steps = 30, R = 7.0, r0 = 1.6;
+  let d = '';
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const a = f * turns * Math.PI * 2 - Math.PI / 2;
+    const rr = r0 + (R - r0) * f;
+    const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return d;
+}
+function egSVG(n) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  let g = '';
+  let cursor = 0;
+  if (h) {
+    const rows = Math.ceil(h / 3);
+    for (let i = 0; i < h; i++) {
+      const x = 16 + (i % 3) * 22, y = cursor + 10 + Math.floor(i / 3) * 20;
+      g += '<path class="ink-line ec" d="' + egSpiral(x, y) + '"/>';
+    }
+    cursor += rows * 20 + 8;
+  }
+  if (t) {
+    const rows = Math.ceil(t / 3);
+    for (let i = 0; i < t; i++) {
+      const x = 16 + (i % 3) * 22, y = cursor + 9 + Math.floor(i / 3) * 20;
+      g += '<path class="ink-line eh" d="M' + (x - 6.5) + ' ' + (y + 7) + 'L' + (x - 6.5) + ' ' + (y + 1) + 'A6.5 6.5 0 0 1 ' + (x + 6.5) + ' ' + (y + 1) + 'L' + (x + 6.5) + ' ' + (y + 7) + '"/>';
+    }
+    cursor += rows * 20 + 8;
+  }
+  if (u) {
+    const rows = Math.ceil(u / 5);
+    for (let i = 0; i < u; i++) {
+      const x = 10 + (i % 5) * 14, y = cursor + 8 + Math.floor(i / 5) * 17;
+      g += '<rect class="ink-fill es" x="' + (x - 1.6) + '" y="' + (y - 8) + '" width="3.2" height="16" rx="1.4"/>';
+    }
+    cursor += rows * 17 + 8;
+  }
+  const total = Math.max(cursor - 8, 16);
+  return '<svg class="num-svg" viewBox="0 -4 76 ' + (total + 8) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + g + '</svg>';
+}
+
+/* ── deterministic RNG + close-pair generator ── */
+const ERA_POOLS = { mix: ['fr', 'de', 'da', 'ro', 'han', 'ba', 'eg'], modern: ['fr', 'de', 'da'], ancient: ['ro', 'han', 'ba', 'eg'] };
+const BANDS = [[11, 19, 7], [20, 49, 20], [50, 69, 20], [70, 99, 31], [100, 999, 22]];
+const DIFFS = [[1, 40], [2, 20], [3, 14], [4, 10], [5, 7], [6, 5], [7, 4]];
+
+function hashStr(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function wpick(rand, list) {
+  let tot = 0;
+  for (const it of list) tot += it[1];
+  let r = rand() * tot;
+  for (const it of list) { r -= it[1]; if (r < 0) return it; }
+  return list[list.length - 1];
+}
+function closePair(rand, maxAllowed) {
+  const d = wpick(rand, DIFFS)[0];
+  const maxBase = maxAllowed - d;
+  if (maxBase < 1) return null;
+  let lo;
+  if (maxBase <= 10) {
+    lo = 1 + Math.floor(rand() * maxBase);
+  } else {
+    const avail = BANDS.filter(b => b[0] <= maxBase).map(b => [b, b[2]]);
+    const band = wpick(rand, avail)[0];
+    const hi = Math.min(band[1], maxBase);
+    lo = band[0] + Math.floor(rand() * (hi - band[0] + 1));
+  }
+  return [lo, lo + d];
+}
+function genPairFor(rand, s1, s2, state) {
+  const maxAllowed = Math.min(SYSTEMS[s1].max, SYSTEMS[s2].max);
+  for (let att = 0; att < 80; att++) {
+    const nums = closePair(rand, maxAllowed);
+    if (!nums) break;
+    const lo = nums[0], hi = nums[1];
+    if (lo === hi) continue;
+    const flip = rand() < 0.5;
+    const nA = flip ? hi : lo, nB = flip ? lo : hi;
+    const key = s1 + ':' + nA + ':' + s2 + ':' + nB;
+    if (state) {
+      if (state.keys.has(key)) continue;
+      if (att < 30 && (state.vals.has(nA) || state.vals.has(nB))) continue;
+      state.keys.add(key);
+      state.vals.add(nA);
+      state.vals.add(nB);
+    }
+    return { a: { sys: s1, n: nA }, b: { sys: s2, n: nB } };
+  }
+  const hiV = maxAllowed, loV = maxAllowed - 1;
+  const flip = rand() < 0.5;
+  const nA = flip ? hiV : loV, nB = flip ? loV : hiV;
+  if (state) state.keys.add(s1 + ':' + nA + ':' + s2 + ':' + nB);
+  return { a: { sys: s1, n: nA }, b: { sys: s2, n: nB } };
+}
+function pickTop(counts, exclude, rand) {
+  let best = -1;
+  const cands = [];
+  for (const [s, c] of counts) {
+    if (s === exclude || c <= 0) continue;
+    if (c > best) { best = c; cands.length = 0; cands.push(s); }
+    else if (c === best) cands.push(s);
+  }
+  return cands[Math.floor(rand() * cands.length)];
+}
+function generateDaily(dateStr, era) {
+  const rand = mulberry32(hashStr(dateStr + '#' + era));
+  const pool = ERA_POOLS[era];
+  const counts = new Map(pool.map(s => [s, 2]));
+  let slots = pool.length * 2;
+  while (slots < 20) {
+    let least = Infinity;
+    const cands = [];
+    for (const [s, c] of counts) {
+      if (c < least) { least = c; cands.length = 0; cands.push(s); }
+      else if (c === least) cands.push(s);
+    }
+    const s = cands[Math.floor(rand() * cands.length)];
+    counts.set(s, counts.get(s) + 1);
+    slots++;
+  }
+  const state = { keys: new Set(), vals: new Set() };
+  const out = [];
+  for (let k = 0; k < 10; k++) {
+    const s1 = pickTop(counts, null, rand);
+    const s2 = pickTop(counts, s1, rand);
+    counts.set(s1, counts.get(s1) - 1);
+    counts.set(s2, counts.get(s2) - 1);
+    out.push(genPairFor(rand, s1, s2, state));
+  }
+  return out;
+}
+function randomPair(rand, era, state) {
+  const pool = ERA_POOLS[era];
+  for (let att = 0; att < 40; att++) {
+    const i = Math.floor(rand() * pool.length);
+    let j = Math.floor(rand() * (pool.length - 1));
+    if (j >= i) j++;
+    const q = genPairFor(rand, pool[i], pool[j], null);
+    const key = q.a.sys + ':' + q.a.n + ':' + q.b.sys + ':' + q.b.n;
+    if (state) {
+      if (state.keys.has(key)) continue;
+      if (att < 20 && (state.vals.has(q.a.n) || state.vals.has(q.b.n))) continue;
+      state.keys.add(key);
+      state.vals.add(q.a.n);
+      state.vals.add(q.b.n);
+    }
+    return q;
+  }
+  return genPairFor(rand, pool[0], pool[1], null);
+}
+function correctOf(q) { return q.a.n > q.b.n ? 'A' : 'B'; }
+// ============================ CORE_END ============================
+
+// ============================ UI ============================
+// ☕ Ko-fi 후원 링크: 주소를 넣으면 푸터에 버튼이 나타납니다 (예: "https://ko-fi.com/yourhandle"). 비워 두면 버튼이 숨겨집니다.
+const KOFI_URL = "";
+const ERA_LABEL = { mix: '전체 믹스', modern: '현대어', ancient: '고대·문자' };
+const LS = { best: 'nd_best_streak', cur: 'nd_streak_current', answered: 'nd_stats_answered', correct: 'nd_stats_correct' };
+
+const stage = document.getElementById('stage');
+const hintBody = document.getElementById('hintBody');
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function lsNum(k) {
+  const v = parseInt(lsGet(k) || '0', 10);
+  return isFinite(v) && v > 0 ? v : 0;
+}
+
+function todayKST() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const m = {};
+    parts.forEach(p => { m[p.type] = p.value; });
+    return m.year + '-' + m.month + '-' + m.day;
+  } catch (e) {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+}
+function dateLabel(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T00:00:00+09:00');
+    return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(d);
+  } catch (e) { return dateStr; }
+}
+function dateMD(dateStr) {
+  const p = dateStr.split('-');
+  return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+}
+
+const reduceMotion = (() => {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+})();
+
+let mode = 'daily';
+let era = 'mix';
+let today = todayKST();
+
+let D = { qs: [], marks: '', idx: 0, picked: null, revealed: false, summary: false, era: null, date: '' };
+let S = { current: lsNum(LS.cur), best: lsNum(LS.best), q: null, era: null, picked: null, revealed: false, over: false, lastRun: 0, newBest: false };
+function newStreakQuestion() {
+  S.q = randomPair(Math.random, era, streakState);
+  S.era = era;
+  S.picked = null; S.revealed = false; S.over = false; S.lastRun = 0; S.newBest = false;
+}
+let streakState = { keys: new Set(), vals: new Set() };
+let refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
+let copyTimer = null;
+
+/* ── hint drawer ── */
+function buildHints() {
+  const checkSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const crossSVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  window.__tileIcons = { check: checkSVG, cross: crossSVG };
+  const exText = (word, val, lang) => '<div class="h-ex"><span class="h-ex-num" lang="' + lang + '">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  const exOrig = (word, val) => '<div class="h-ex"><span class="h-ex-orig">' + word + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  const exSvg = (svg, val) => '<div class="h-ex"><span class="num-svg-wrap">' + svg + '</span><span class="h-ex-val">= ' + val + '</span></div>';
+  hintBody.innerHTML =
+    '<div class="h-group">' +
+      '<h2 class="h-title">현대어</h2>' +
+      '<div class="h-item"><p class="h-name">프랑스어</p>' + exText(fr(93), '93', 'fr') +
+        '<p class="h-rule">70·71·79는 <b>soixante</b>(60)에 10~19를 붙여요(soixante-dix, soixante et onze). 80 = <b>quatre-vingts</b>(4×20), 81부터는 s 없이 quatre-vingt-…, 90부터는 <b>quatre-vingt-dix</b>(4×20+10).</p></div>' +
+      '<div class="h-item"><p class="h-name">독일어</p>' + exText(de(89), '89', 'de') +
+        '<p class="h-rule">21부터 99까지는 단위를 먼저, 십의 자리를 뒤에 붙여요: 21 = <b>einundzwanzig</b>(1 und 20). 30 = dreißig, 60·70 = sechzig·siebzig, 100 = (ein)hundert.</p></div>' +
+      '<div class="h-item"><p class="h-name">덴마크어</p>' + exText(da(97), '97', 'da') +
+        '<p class="h-rule">50 = halvtreds(2.5×20), 60 = tres(3×20), 70 = halvfjerds(3.5×20), 80 = firs(4×20), 90 = halvfems(4.5×20). 단위가 앞: 72 = <b>tooghalvfjerds</b>(2 + 3.5×20).</p></div>' +
+    '</div>' +
+    '<div class="h-group">' +
+      '<h2 class="h-title">고대·문자</h2>' +
+      '<div class="h-item"><p class="h-name">로마 숫자</p>' + exOrig(ro(49), '49') +
+        '<p class="h-rule">I=1, V=5, X=10, L=50, C=100, D=500, M=1000. 작은 기호가 큰 기호 앞에 오면 빼요: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.</p></div>' +
+      '<div class="h-item"><p class="h-name">한자 대수</p>' + exOrig(han(345), '345') +
+        '<p class="h-rule">壹=1 貳=2 參=3 肆=4 伍=5 陸=6 柒=7 捌=8 玖=9, 拾=10, 佰=100. 빈 자리는 零(壹佰零壹 = 101). 십의 자리가 1이면 壹拾: 11 = 壹拾壹.</p></div>' +
+      '<div class="h-item"><p class="h-name">바빌로니아 60진법</p>' + exSvg(baSVG(71), '1×60 + 10 + 1 = 71') +
+        '<p class="h-rule">60진법! 왼쪽 자리는 <b>×60</b>, 오른쪽 자리는 <b>×1</b>. 각 자리 안에서 &lt; 모양 쐐기는 10, ▼ 쐐기는 1. 자리가 비면 0(예: 1×60 = 60).</p></div>' +
+      '<div class="h-item"><p class="h-name">이집트 상형문자</p>' + exSvg(egSVG(345), '3×100 + 4×10 + 5 = 345') +
+        '<p class="h-rule">기호를 그냥 더해요: ㅣ = 1, ∩(발뒤꿈치뼈) = 10, 나선(밧줄) = 100. 예: 345 = 3×100 + 4×10 + 5.</p></div>' +
+    '</div>';
+}
+
+/* ── number display ── */
+function numHTML(sysId, n) {
+  const Sy = SYSTEMS[sysId];
+  if (Sy.kind === 'svg') return '<span class="num-svg-wrap">' + Sy.svg(n) + '</span>';
+  if (Sy.kind === 'script') return '<span class="num-script">' + Sy.text(n) + '</span>';
+  return '<span class="num-text" lang="' + Sy.lang + '">' + Sy.text(n) + '</span>';
+}
+
+/* ── state loads ── */
+function dailyKey() { return 'nd_daily_' + today + '_' + era; }
+function loadDaily() {
+  D.qs = generateDaily(today, era);
+  D.era = era;
+  D.date = today;
+  let m = lsGet(dailyKey()) || '';
+  m = m.replace(/[^AB]/g, '').slice(0, 10);
+  D.marks = m;
+  D.picked = null;
+  D.revealed = false;
+  if (m.length >= 10) { D.idx = 10; D.summary = true; }
+  else { D.idx = m.length; D.summary = false; }
+}
+
+/* ── rendering ── */
+function updateControls() {
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    const on = b.dataset.mode ? b.dataset.mode === mode : b.dataset.era === era;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function buildMetaDaily() {
+  const marks = D.marks.split('');
+  let ok = 0;
+  marks.forEach((m, i) => { if (m === correctOf(D.qs[i])) ok++; });
+  let dots = '';
+  for (let i = 0; i < 10; i++) {
+    let cls = 'dot';
+    if (i < marks.length) cls += marks[i] === correctOf(D.qs[i]) ? ' ok' : ' no';
+    else if (i === D.idx) cls += ' now';
+    dots += '<i class="' + cls + '"></i>';
+  }
+  return '<div class="qcount">문제 <b>' + Math.min(D.idx + 1, 10) + '</b> / 10</div>' +
+    '<div class="meta-right"><span class="qok">정답 ' + ok + '</span><span class="dots" aria-hidden="true">' + dots + '</span></div>';
+}
+function buildMetaStreak() {
+  return '<div class="streak-now">연속 <b>' + S.current + '</b></div>' +
+    '<div class="streak-best">최고 <b>' + S.best + '</b></div>';
+}
+
+function renderStage() {
+  updateControls();
+  if (mode === 'daily') {
+    if (D.summary || D.idx >= 10) { renderSummary(); return; }
+    renderPlay(buildMetaDaily(), D.qs[D.idx], D.revealed, D.picked, 'daily');
+  } else {
+    if (!S.q || S.era !== era) newStreakQuestion();
+    renderPlay(buildMetaStreak(), S.q, S.revealed, S.picked, 'streak');
+  }
+}
+
+function renderPlay(metaHTML, q, revealed, picked, kind) {
+  const cardHTML = k => {
+    const side = k === 'A' ? q.a : q.b;
+    const Sy = SYSTEMS[side.sys];
+    return '<button type="button" class="card" data-pick="' + k + '">' +
+      '<span class="card-head"><span class="letter">' + k + '</span>' +
+      '<span class="sys-wrap"><i class="cat ' + Sy.cat + '" aria-hidden="true"></i>' + (Sy.short || Sy.name) + '</span></span>' +
+      '<span class="num-area">' + numHTML(side.sys, side.n) + '</span>' +
+      '</button>';
+  };
+  stage.innerHTML = '<section class="play">' +
+    '<div class="meta">' + metaHTML + '</div>' +
+    '<div class="cards" id="cards">' + cardHTML('A') + cardHTML('B') + '</div>' +
+    '<div class="result" id="result" aria-live="polite"></div>' +
+    '</section>';
+  refs = {
+    q: q, revealed: !!revealed, kind: kind, picked: picked || null,
+    cardA: stage.querySelector('.card[data-pick="A"]'),
+    cardB: stage.querySelector('.card[data-pick="B"]'),
+    resultEl: document.getElementById('result'),
+    primaryBtn: null
+  };
+  refs.cardA.addEventListener('click', () => answer('A'));
+  refs.cardB.addEventListener('click', () => answer('B'));
+  if (revealed && picked) showReveal();
+}
+
+function showReveal() {
+  const q = refs.q;
+  const pick = refs.kind === 'daily' ? D.picked : S.picked;
+  if (!q || !pick) return;
+  const correct = correctOf(q);
+  const ok = pick === correct;
+  [['A', refs.cardA], ['B', refs.cardB]].forEach(([k, el]) => {
+    el.disabled = true;
+    el.classList.remove('win', 'bad', 'dim');
+    if (k === correct) el.classList.add('win');
+    else if (k === pick) el.classList.add('bad');
+    else el.classList.add('dim');
+  });
+  const frow = (k, side, isWin) => {
+    const Sy = SYSTEMS[side.sys];
+    return '<div class="frow' + (isWin ? ' win' : '') + '">' +
+      '<div class="frow-head"><span class="fwho"><b>' + k + '</b> ' + Sy.name + '</span>' +
+      '<span class="fval">' + side.n + '</span></div>' +
+      '<div class="fexpr">= ' + Sy.formula(side.n) + '</div>' +
+      '</div>';
+  };
+  let actionHTML;
+  if (refs.kind === 'daily') {
+    const last = D.idx === 9;
+    actionHTML = '<button type="button" class="primary" id="primaryBtn">' + (last ? '결과 보기' : '다음 문제') + '<span class="arrow" aria-hidden="true">→</span></button>';
+  } else if (S.over) {
+    const title = S.newBest ? '새 최고 기록! <b>' + S.best + '</b>문제 연속'
+      : S.lastRun > 0 ? '스트릭이 <b>' + S.lastRun + '</b>에서 멈췄어요'
+      : '아쉬워요, 연속 기록이 끊겼어요';
+    const sub = S.newBest ? '이번 판 ' + S.lastRun + '문제 연속'
+      : S.best > 0 ? '최고 기록 <b>' + S.best + '</b> · 이번 판 ' + S.lastRun + '문제 연속'
+      : '다음엔 첫 문제부터 맞혀 봐요';
+    actionHTML = '<div class="over"><p class="over-title">' + title + '</p><p class="over-sub">' + sub + '</p></div>' +
+      '<button type="button" class="primary" id="primaryBtn">다시 도전</button>';
+  } else {
+    actionHTML = '<button type="button" class="primary" id="primaryBtn">다음 문제<span class="arrow" aria-hidden="true">→</span></button>';
+  }
+  const verdictText = ok ? '정답! ' + correct + '가 더 커요' : '아쉬어요 · ' + correct + '가 더 커요';
+  refs.resultEl.innerHTML =
+    '<div class="verdict ' + (ok ? 'ok' : 'bad') + '"><span class="vdot" aria-hidden="true"></span><span>' + verdictText + '</span></div>' +
+    '<div class="formulas">' + frow('A', q.a, correct === 'A') + frow('B', q.b, correct === 'B') + '</div>' +
+    actionHTML;
+  refs.resultEl.classList.add('show');
+  const btn = document.getElementById('primaryBtn');
+  refs.primaryBtn = btn;
+  btn.addEventListener('click', onPrimary);
+  requestAnimationFrame(() => {
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+    const r = refs.resultEl.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 6) {
+      refs.resultEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'end' });
+    }
+  });
+}
+
+function renderSummary() {
+  refs = { q: null, revealed: false, kind: 'daily', picked: null, cardA: null, cardB: null, resultEl: null, primaryBtn: null };
+  const marks = D.marks.split('');
+  const results = D.qs.map((q, i) => marks[i] === correctOf(q));
+  const score = results.filter(Boolean).length;
+  const msg = score === 10 ? '전부 맞혔어요. 완벽해요!'
+    : score >= 8 ? '거의 다 맞혔어요!'
+    : score >= 6 ? '잘했어요. 절반 넘게 맞혔어요.'
+    : score >= 3 ? '괜찮아요. 내일은 더 맞힐 수 있어요.'
+    : '오늘은 숫자들이 낯설었나요? 내일 다시 도전!';
+  const icons = window.__tileIcons || { check: '', cross: '' };
+  const tiles = results.map(r => '<span class="tile ' + (r ? 'ok' : 'no') + '">' + (r ? icons.check : icons.cross) + '</span>').join('');
+  const grid = results.map(r => r ? '🟩' : '🟥').join('');
+  const share = '🔢 어느 숫자가 더 클까? · ' + dateMD(today) + ' (' + ERA_LABEL[era] + ')\n' + grid + '\n' + score + '/10';
+  const ans = lsNum(LS.answered), cor = lsNum(LS.correct);
+  const statsLine = ans > 0 ? '지금까지 ' + ans + '문제 중 ' + cor + '개 정답 (' + Math.round(cor / ans * 100) + '%)' : '';
+  stage.innerHTML = '<section class="summary">' +
+    '<p class="sum-date">' + dateLabel(today) + ' · ' + ERA_LABEL[era] + '</p>' +
+    '<p class="sum-score"><b>' + score + '</b><span>/ 10</span></p>' +
+    '<p class="sum-msg">' + msg + '</p>' +
+    '<div class="sum-tiles" role="img" aria-label="정답 ' + score + '개, 오답 ' + (10 - score) + '개">' + tiles + '</div>' +
+    '<div class="share-box"><p class="share-label">공유 문구</p><p class="share-text" id="shareText">' + share + '</p>' +
+    '<p class="share-tip" id="shareTip" hidden>복사가 막혀 있어요. 위 문구를 길게 눌러 직접 복사해 주세요.</p></div>' +
+    '<button type="button" class="primary" id="copyBtn">결과 복사</button>' +
+    '<button type="button" class="ghost" id="resetBtn">같은 문제 다시 풀기</button>' +
+    (statsLine ? '<p class="sum-stats">' + statsLine + '</p>' : '') +
+    '</section>';
+
+  const shareEl = document.getElementById('shareText');
+  const selectShare = () => {
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(shareEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      return true;
+    } catch (e) { return false; }
+  };
+  const copyBtn = document.getElementById('copyBtn');
+  const copied = () => {
+    copyBtn.textContent = '복사됐어요';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = '결과 복사'; }, 1800);
+  };
+  const copyFallback = () => {
+    let ok = false;
+    try {
+      if (selectShare()) ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ok) copied();
+    else {
+      selectShare();
+      document.getElementById('shareTip').hidden = false;
+    }
+  };
+  copyBtn.addEventListener('click', () => {
+    const text = shareEl.textContent;
+    try {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(copied, copyFallback);
+        return;
+      }
+    } catch (e) {}
+    copyFallback();
+  });
+
+  const resetBtn = document.getElementById('resetBtn');
+  let armed = false, armTimer = null;
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      armed = true;
+      resetBtn.classList.add('confirm');
+      resetBtn.textContent = '정말 지우고 다시 풀까요?';
+      armTimer = setTimeout(() => {
+        armed = false;
+        resetBtn.classList.remove('confirm');
+        resetBtn.textContent = '같은 문제 다시 풀기';
+      }, 3500);
+      return;
+    }
+    clearTimeout(armTimer);
+    armed = false;
+    lsDel(dailyKey());
+    loadDaily();
+    renderStage();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+}
+
+/* ── answering / advancing ── */
+function answer(pick) {
+  if (!refs.q || refs.revealed) return;
+  if (mode === 'daily' && D.summary) return;
+  const q = refs.q;
+  const correct = correctOf(q);
+  lsSet(LS.answered, lsNum(LS.answered) + 1);
+  if (pick === correct) lsSet(LS.correct, lsNum(LS.correct) + 1);
+
+  if (refs.kind === 'daily') {
+    D.marks += pick;
+    D.picked = pick;
+    D.revealed = true;
+    lsSet(dailyKey(), D.marks);
+    refs.revealed = true;
+    refs.picked = pick;
+    const meta = stage.querySelector('.meta');
+    if (meta) meta.innerHTML = buildMetaDaily();
+    showReveal();
+  } else {
+    S.picked = pick;
+    S.revealed = true;
+    if (pick === correct) {
+      S.current += 1;
+      S.newBest = false;
+      if (S.current > S.best) {
+        S.best = S.current;
+        S.newBest = true;
+        lsSet(LS.best, S.best);
+      }
+      lsSet(LS.cur, S.current);
+    } else {
+      S.lastRun = S.current;
+      S.current = 0;
+      S.over = true;
+      lsSet(LS.cur, 0);
+    }
+    refs.revealed = true;
+    refs.picked = pick;
+    const meta = stage.querySelector('.meta');
+    if (meta) meta.innerHTML = buildMetaStreak();
+    showReveal();
+  }
+}
+
+function onPrimary() {
+  if (refs.kind === 'daily') {
+    if (D.idx >= 9) {
+      D.summary = true;
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      D.idx += 1;
+      D.picked = null;
+      D.revealed = false;
+      renderStage();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  } else {
+    if (streakState.keys.size > 400) streakState = { keys: new Set(), vals: new Set() };
+    newStreakQuestion();
+    renderStage();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+
+/* ── controls ── */
+document.querySelectorAll('.seg-btn[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = btn.dataset.mode;
+    if (m === mode) return;
+    mode = m;
+    if (mode === 'streak') {
+      if (!S.q || S.era !== era) newStreakQuestion();
+    } else {
+      const t = todayKST();
+      if (D.era !== era || D.date !== t) { today = t; loadDaily(); }
+    }
+    renderStage();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+});
+document.querySelectorAll('.seg-btn[data-era]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const e2 = btn.dataset.era;
+    if (e2 === era) return;
+    era = e2;
+    if (mode === 'daily') {
+      today = todayKST();
+      loadDaily();
+    } else {
+      newStreakQuestion();
+    }
+    renderStage();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+});
+
+/* ── keyboard: 1/← = A, 2/→ = B, Space/Enter/→(after reveal) = next ── */
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea' || (t && t.isContentEditable)) return;
+  const onControl = tag === 'button' || tag === 'summary' || tag === 'a';
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    if (refs.primaryBtn && refs.revealed) {
+      if (onControl) return; // focused button/summary handles its own activation
+      e.preventDefault();
+      onPrimary();
+    }
+    return;
+  }
+  if (e.key === '1' || e.key === 'ArrowLeft') {
+    if (refs.q && !refs.revealed) { e.preventDefault(); answer('A'); }
+  } else if (e.key === '2' || e.key === 'ArrowRight') {
+    if (refs.q && !refs.revealed) { e.preventDefault(); answer('B'); }
+    else if (refs.q && refs.revealed && refs.primaryBtn) { e.preventDefault(); onPrimary(); }
+  } else if (e.key === 'Escape') {
+    const hints = document.getElementById('hints');
+    if (hints && hints.open) hints.open = false;
+  }
+});
+
+/* ── keep the daily sheet true if the app stays open past midnight ── */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  const t = todayKST();
+  if (t === today) return;
+  today = t;
+  if (mode === 'daily') { loadDaily(); renderStage(); }
+});
+
+/* ── footer: Ko-fi 링크 (KOFI_URL이 비어 있는 동안 숨김) ── */
+(function initKofiLink() {
+  const a = document.getElementById('kofiLink');
+  if (!a) return;
+  const url = (KOFI_URL || '').trim();
+  if (/^https:\/\/(?:www\.)?ko-fi\.com\/[A-Za-z0-9._\-]+\/?$/.test(url)) {
+    a.href = url;
+    a.hidden = false;
+  } else {
+    a.hidden = true;
+  }
+})();
+
+/* ── init ── */
+buildHints();
+loadDaily();
+renderStage();
+</script>
+</body>
+</html>
