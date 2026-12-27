@@ -719,7 +719,7 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
     <span id="footTag">숫자로 노는 하루 한 판</span>
     <span aria-hidden="true">·</span>
     <span class="foot-name">NUMERAL DUEL</span>
-    <a id="kofiLink" class="foot-kofi" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ 웹호스팅비 지원하기</a>
+    <a id="kofiLink" class="foot-kofi" href="https://litt.ly/_dhkim200426" target="_blank" rel="noopener noreferrer">☕ 웹호스팅비 지원하기</a>
   </footer>
 </div>
 
@@ -1240,7 +1240,8 @@ function correctOf(q) { return q.a.n > q.b.n ? 'A' : 'B'; }
 // ============================ CORE_END ============================
 
 // ============================ UI ============================
-// ☕ Ko-fi 후원 링크: 주소를 넣으면 푸터에 버튼이 나타납니다 (예: "https://ko-fi.com/yourhandle"). 비워 두면 버튼이 숨겨집니다.
+// ☕ 후원 링크: 한국어(KO)는 리틀리, 영어(EN)는 Ko-fi. 언어를 바꾸면 푸터 버튼 링크도 함께 바뀝니다. 주소가 비면 버튼이 숨겨집니다.
+const LITTLY_URL = "https://litt.ly/_dhkim200426";
 const KOFI_URL = "https://ko-fi.com/dhkim200426";
 /* ── KO / EN copy ── */
 const I18N = {
@@ -2065,6 +2066,7 @@ function applyStatic() {
   if (footTag) footTag.textContent = T.footTag;
   const kofiLink = document.getElementById('kofiLink');
   if (kofiLink) kofiLink.textContent = T.kofi;
+  applySupportLink();
   if (xShareLabel) xShareLabel.textContent = T.shareX;
 }
 document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
@@ -2079,18 +2081,27 @@ document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
   });
 });
 
-/* ── footer: Ko-fi 링크 (KOFI_URL이 비어 있는 동안 숨김) ── */
-(function initKofiLink() {
+/* ── footer: 후원 링크 (KO=리틀리 / EN=Ko-fi, applyStatic에서 언어 바뀔 때마다 갱신) ── */
+function supportUrlFor(code) {
+  const raw = code === 'ko' ? LITTLY_URL : KOFI_URL;
+  const url = (raw || '').trim();
+  const ok = code === 'ko'
+    ? /^https:\/\/(?:www\.)?litt\.ly\/[A-Za-z0-9._\-]+\/?$/.test(url)
+    : /^https:\/\/(?:www\.)?ko-fi\.com\/[A-Za-z0-9._\-]+\/?$/.test(url);
+  return ok ? url : '';
+}
+function applySupportLink() {
   const a = document.getElementById('kofiLink');
   if (!a) return;
-  const url = (KOFI_URL || '').trim();
-  if (/^https:\/\/(?:www\.)?ko-fi\.com\/[A-Za-z0-9._\-]+\/?$/.test(url)) {
+  const url = supportUrlFor(lang);
+  if (url) {
     a.href = url;
     a.hidden = false;
   } else {
+    a.removeAttribute('href');
     a.hidden = true;
   }
-})();
+}
 
 /* ── init ── */
 buildHints();

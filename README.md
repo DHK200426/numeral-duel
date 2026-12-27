@@ -3,7 +3,7 @@
 12가지 숫자 체계로 두 수 중 어느 쪽이 더 큰지 고르는 무료 웹 게임. 서버·빌드 없이 `index.html` 하나로 동작하며, 한국어·영어(KO / EN)를 지원합니다.
 
 **플레이:** https://dhk200426.github.io/numeral-duel/
-**웹호스팅비 지원:** https://ko-fi.com/dhkim200426
+**웹호스팅비 지원:** 한국어(KO) https://litt.ly/_dhkim200426 · English(EN) https://ko-fi.com/dhkim200426
 
 ## 모드
 - **오늘의 10문제** — KST 날짜를 시드로 매일 같은 10문제 (언어와 무관하게 동일)
