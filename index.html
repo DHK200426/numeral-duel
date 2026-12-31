@@ -647,21 +647,6 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   .foot-kofi:hover { background: var(--fill); border-color: var(--text); }
 }
 .foot-kofi:focus-visible { outline: 2px solid var(--modern); outline-offset: 2px; }
-.foot-dreamboat {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--quiet);
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--edge);
-  transition: color .15s ease-out, text-decoration-color .15s ease-out;
-}
-@media (hover: hover) {
-  .foot-dreamboat:hover { color: var(--text); text-decoration-color: var(--text); }
-}
-.foot-dreamboat:focus-visible { outline: 2px solid var(--modern); outline-offset: 2px; }
 
 /* ── wide ── */
 @media (min-width: 720px) {
@@ -734,7 +719,6 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
     <span id="footTag">숫자로 노는 하루 한 판</span>
     <span aria-hidden="true">·</span>
     <span class="foot-name">NUMERAL DUEL</span>
-    <a id="dreamboatLink" class="foot-dreamboat" href="https://dreamboat.kr/discover/numeral-duel-roman-french-number-quiz" target="_blank" rel="noopener noreferrer">드림보트 소개 글</a>
     <a id="kofiLink" class="foot-kofi" href="https://litt.ly/_dhkim200426" target="_blank" rel="noopener noreferrer">☕ 웹호스팅비 지원하기</a>
   </footer>
 </div>
@@ -1346,7 +1330,6 @@ const I18N = {
     resetBtn: '같은 문제 다시 풀기',
     resetArmed: '정말 지우고 다시 풀까요?',
     footTag: '숫자로 노는 하루 한 판',
-    dreamboat: '드림보트 소개 글',
     kofi: '☕ 웹호스팅비 지원하기'
   },
   en: {
@@ -1434,7 +1417,6 @@ const I18N = {
     resetBtn: 'Play these 10 again',
     resetArmed: 'Erase progress and restart?',
     footTag: 'One daily round of number play',
-    dreamboat: 'Dreamboat article',
     kofi: '☕ Help cover hosting'
   }
 };
@@ -2082,8 +2064,6 @@ function applyStatic() {
   if (hintsTitle) hintsTitle.textContent = T.hintsTitle;
   const footTag = document.getElementById('footTag');
   if (footTag) footTag.textContent = T.footTag;
-  const dreamboatLink = document.getElementById('dreamboatLink');
-  if (dreamboatLink) dreamboatLink.textContent = T.dreamboat;
   const kofiLink = document.getElementById('kofiLink');
   if (kofiLink) kofiLink.textContent = T.kofi;
   applySupportLink();
